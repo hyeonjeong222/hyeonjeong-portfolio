@@ -1,14 +1,16 @@
 # 김현정 AI/AX 풀스택 개발 포트폴리오
 
-[단일 HTML 포트폴리오 열기](output/김현정_포트폴리오.html) · [편집용 웹 페이지 열기](index.html) · [제출용 PDF 열기](output/pdf/portfolio.pdf)
+[단일 HTML 포트폴리오 열기](output/김현정_포트폴리오.html) · [공개용 이력서 열기](output/pdf/resume.pdf) · [편집용 웹 페이지 열기](index.html) · [기존 포트폴리오 PDF 열기](output/pdf/portfolio.pdf)
+
+공개용 이력서와 HTML에 연락처는 GitHub만 표시한다. `python scripts/export_html.py --resume`을 실행하면 이력서와 HTML을 함께 갱신한다. 단일 HTML에는 이력서와 이미지가 포함된다.
 
 ## 사례 순서와 개인 기여
 
 | 순서 | 활동 | 프로젝트 | 반영한 기여 |
 | --- | --- | --- | --- |
 | 1 | 캡스톤 디자인 · 팀 | [WearHouse](https://github.com/jhoh-0v/wearhouse) | 주제 제안, 의상 영역 추출, 의상 대표색 추출 |
-| 2 | 휴먼AI 부트캠프 · 팀 | [Manualmind](https://github.com/hyeonjeong222/ai-project) | 주제 제안, 프런트엔드 디자인을 제외한 서비스 구현 전반에 참여 |
-| 3 | 교내 해커톤 · 팀 | [AI Bridge](https://github.com/jhoh-0v/AI-Bridge) | 주제 제안 |
+| 2 | 휴먼AI 부트캠프 · 팀 · 교내 은상 | [Manualmind](https://github.com/hyeonjeong222/ai-project) | 주제 제안, 프런트엔드 디자인을 제외한 서비스 구현 전반에 참여 |
+| 3 | 교내 해커톤 · 팀 · 동상 | [AI Bridge](https://github.com/jhoh-0v/AI-Bridge) | 주제 제안 |
 | 4 | 개인 | [Review Desk](https://github.com/hyeonjeong222/teawest-review-desk) | 판매 채널 연동, 리뷰·문의 관리, GPT 초안 작성·확인·등록 |
 | 5 | 개인 | [송장 작업실](https://github.com/hyeonjeong222/locallotte) | 주문 파일 파싱, 양식 변환, 송장 연결과 재검증 |
 
@@ -18,21 +20,28 @@
 
 - **WearHouse** — 기간 / 팀 인원 / 의상이나 색상을 잘못 추출했던 사진 한 장 / 당시 바꾼 점과 결과
 - **Manualmind** — 기간 / 팀 인원 / 직접 구현한 기능 중 설명할 수 있는 두 가지 / 팀원이 맡은 범위
-- **AI Bridge** — 해커톤 기간 / 팀 인원 / 주제를 제안한 계기 / 직접 맡은 화면·개발·발표 / 수상 또는 심사 피드백이 있다면 그 내용
-- **Review Desk** — 누가 어떤 업무에 사용하는지 / 실제 리뷰 한 건에 걸린 전후 시간이나 사용자 의견 / 공개 가능한 화면
+- **AI Bridge** — 해커톤 기간 / 팀 인원 / 주제를 제안한 계기 / 직접 맡은 화면·개발·발표 / 심사 피드백
+- **Review Desk** — 실제 리뷰 한 건에 걸린 전후 시간
 - **송장 작업실** — 보통 한 번에 다루는 주문 수 / 수작업에서 자주 생긴 오류와 개선 사례 / 가상 주문으로 만든 전후 엑셀 예시
-- **프로필** — 공개하고 싶은 이메일 / 지원 분야나 채용 공고 / 공개 가능한 데모 링크
+- **프로필** — 지원 분야나 채용 공고 / 공개 가능한 데모 링크
 
 ## 본문에 사용한 검증 자료
 
 - WearHouse의 `DominantColorExtractor.extract`를 프로젝트 합성 샘플 원본 4장에 직접 실행했다. 네이비 셔츠는 navy, 버건디 니트는 burgundy, 카키 바지는 brown, 분홍 카디건은 gray였다. UI에 표시한 이미지는 원본의 축소본이다. 결과의 범위는 의상 검출을 거치기 전의 색상 추출 단계다.
 - Review Desk의 `tests/draft-refinement.test.js`에서 초안 다듬기 테스트 5개가 통과했다.
 - 송장 작업실의 `tests/order-shipping.test.cjs`에서 주문 입력과 배송 정보 매핑 테스트 7개가 통과했다.
+- [Review Desk 화면](assets/review-desk-draft.png)은 가상 리뷰와 예시 답글로, [송장 작업실 화면](assets/locallotte-orders.png)은 세 쇼핑몰의 가상 주문 6건으로 캡처했다.
 
 <details>
-<summary>표지 이미지 제작 기록</summary>
+<summary>포트폴리오 이미지 제작 기록</summary>
 
 PDF 표지와 다섯 프로젝트 카드에 내장 이미지 생성 도구를 사용했다. [PDF 표지 이미지](assets/studio-computer.jpg)와 [프로젝트별 이미지](assets)는 포트폴리오용 콘셉트 아트다. WearHouse 상세 하단의 네 검증 사진은 프로젝트 샘플에서 가져왔다.
+
+**웹 소개 일러스트 생성 프롬프트**
+
+초기 시안에서는 내장 이미지 생성 도구로 우주복을 입은 고양이를 제작했다. 최종 페이지에는 [프로필 사진](assets/profile.jpg)을 사용했다.
+
+Square 1:1 original stylized 3D illustration for a Korean developer's About profile avatar. A charming ivory cat astronaut in a mint-and-ivory space suit waves one raised paw on the viewer's right with tiny pink paw pads. Round clear bubble helmet with a narrow teal rim and small dark navy ear pieces, both little pointed ears clearly inside the dome. The cat's friendly face is the focus, warm cream fur, two black bead eyes with tiny glints, a tiny smiling mouth and short whiskers. Tactile, finely crafted designer figure, soft matte surfaces, clean sculpted forms and subtle glass reflections. Art-directed soft studio lighting from above left. Solid rich turquoise-mint background with two small ivory four-point star sparkles. Straight-on medium close up, head and upper body, centered slightly below the middle, big face readable as a small avatar. Compose for a circular crop, keep the raised paw, ears and helmet well inside a centered circle with generous breathing room above. Leave the upper left corner clear for an existing label. Full bleed square artwork. No painted border, lettering, logos, computers or watermarks.
 
 **PDF 표지 생성 프롬프트**
 

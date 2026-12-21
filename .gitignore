@@ -1,0 +1,5 @@
+# Local browser checks and superseded profile drafts
+/.playwright-mcp/
+/assets/about-space-cat.jpg
+/assets/profile.png
+__pycache__/

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>김현정 | AI/AX 풀스택 개발자 이력서</title>
+  <style>
+    @font-face { font-family: Montserrat; src: url("$font") format("woff2"); font-weight: 100 900; }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      --ink: #162332;
+      --teal: #00796f;
+      margin: 0;
+      padding: 12mm 15mm;
+      border-top: 2.5mm solid var(--teal);
+      color: var(--ink);
+      font: 400 10pt/1.55 Montserrat, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      letter-spacing: -.025em;
+      word-break: keep-all;
+      print-color-adjust: exact;
+    }
+    h1, h2, h3, p { margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    header strong, a { color: var(--teal); font-weight: 700; }
+    header strong { font-size: 12pt; }
+    h1 { font-size: 30pt; font-weight: 850; line-height: 1.35; letter-spacing: -.05em; }
+    header p { margin: 2mm 0; }
+    header a { font-size: 9.5pt; text-underline-offset: 2pt; }
+    img { width: 31mm; border-radius: 3mm; }
+    section { margin-top: 6mm; }
+    h2 { border-bottom: 1.3pt solid var(--ink); padding-bottom: 1.6mm; font-size: 14pt; }
+    h2 span { color: var(--teal); }
+    article { display: grid; grid-template-columns: 43mm 1fr; gap: 4mm; padding: 2.8mm 0; }
+    article + article { border-top: .6pt solid #ced9db; }
+    h3 { font-size: 11pt; }
+    h3 a { color: inherit; text-underline-offset: 2pt; text-decoration-color: #78a89e; }
+    small { display: block; margin-top: .7mm; font-size: 8.5pt; color: #425465; font-weight: 520; }
+    article div:last-child small { color: var(--teal); font-weight: 650; }
+    .facts { display: flex; gap: 8mm; padding-top: 3mm; }
+    .facts p { flex: 1; }
+    .work p { margin-top: 2.5mm; display: grid; grid-template-columns: 43mm 1fr; gap: 4mm; }
+    .work strong { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>AI/AX 풀스택 개발자</strong>
+      <h1>김현정</h1>
+      <p>AI와 자동화로 판매자의 반복 업무를 줄입니다.<br>세 번의 팀 프로젝트에서 주제를 제안했고, 개인 프로젝트로 리뷰 응대와 송장 처리 도구를 만들었습니다.</p>
+      <a href="$github">github.com/hyeonjeong222</a>
+    </div>
+    <img src="$photo" alt="김현정 프로필 사진">
+  </header>
+  <section>
+    <h2>학력 <span>·</span> 자격</h2>
+    <div class="facts">
+      <p><b>$school 컴퓨터공학</b><small>2023.03 - 2027.02 졸업 예정</small></p>
+      <p><b>PC활용능력평가시험 B등급</b><small>2025.08.11 취득</small></p>
+    </div>
+  </section>
+  <section>
+    <h2>프로젝트 <span>·</span> 수상</h2>
+    $projects
+  </section>
+  <section class="work">
+    <h2>협업 <span>·</span> AI 활용</h2>
+    <p><strong>갈등 조율과 역할 분담</strong><span>네 명 안팎의 팀에서 의견 차이를 조율했습니다. 참여에 어려움을 겪는 팀원에게 막힌 부분을 묻고 각자의 이해도에 맞춰 역할을 나눴습니다.</span></p>
+    <p><strong>ChatGPT · Codex</strong><span>업무 자료를 활용한 ChatGPT 실습을 제안했습니다. Codex로 리뷰 응대와 주문 변환 기능을 테스트하고 가상 데이터로 두 서비스의 실행 화면을 확인했습니다.</span></p>
+    <p><strong>기능 검증</strong><span>답글이 이미 등록되면 초안을 폐기하는지, 구매자와 수취인의 연락처를 구분하는지 확인했습니다. 초안 다듬기 테스트 5개와 주문 입력 테스트 7개가 모두 통과했습니다.</span></p>
+  </section>
+</body>
+</html>

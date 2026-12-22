@@ -29,7 +29,13 @@ for p in projects:
     )
     if samples:
         samples = f'\n              <div class="samples">{samples}</div>'
-    link = "GitHub 저장소 (비공개)" if p.get("privateRepo") else "GitHub 저장소"
+    if p.get("privateRepo"):
+        repo_action = '<span class="repo">GitHub 저장소 (비공개)</span>'
+    else:
+        repo_action = (
+            f'<a class="repo external" href="{esc(p["repo"])}" target="_blank" rel="noopener noreferrer">'
+            'GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a>'
+        )
     award = ""
     if p.get("award"):
         award = f'<span class="award"><svg aria-hidden="true"><use href="#medal"/></svg>{esc(p["award"])}</span>'
@@ -74,7 +80,7 @@ for p in projects:
             </div>
           </div>
           <div class="more">
-            <a class="external" href="{esc(p['repo'])}">{link} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            {repo_action}
             <details>
               <summary><span>상세 보기</span><span>상세 접기</span></summary>
               <h4>{esc(p['question'])}</h4>

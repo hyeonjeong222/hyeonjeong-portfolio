@@ -371,8 +371,9 @@ h4 { margin: 28px 0 9px; font-size: 21px; line-height: 1.5; letter-spacing: -.03
   margin-top: calc(var(--pad) * .75);
   border-top: 1px solid #ffffff2b;
 }
-.more a, summary { font-size: 15px; font-weight: 650; height: 76px; }
-.more a { position: absolute; right: 0; top: 0; }
+.repo, summary { font-size: 15px; font-weight: 650; height: 76px; }
+.repo { position: absolute; right: 0; top: 0; }
+span.repo { display: flex; align-items: center; color: var(--muted); }
 .more svg { color: var(--mint); }
 summary {
   display: flex;
@@ -527,7 +528,7 @@ footer { border-top: 1px solid #ffffff30; justify-content: space-between; paddin
   .project .stamp { left: -8px; }
   .flow { grid-template-columns: 1fr; gap: 22px; }
   .samples { grid-template-columns: repeat(2, 1fr); }
-  .more a, summary { height: 66px; font-size: 14px; }
+  .repo, summary { height: 66px; font-size: 14px; }
   .scroll { gap: 10px; }
   .scroll svg { width: 46px; height: 46px; padding: 10px; }
   footer { padding-block: 28px; font-size: 13px; }
@@ -574,14 +575,14 @@ footer { border-top: 1px solid #ffffff30; justify-content: space-between; paddin
   .project { --pad: 20px; border-radius: 22px; }
   .overview img { border-radius: 12px; }
   h4 { font-size: 18px; }
-  .more a, summary { font-size: 13px; }
+  .repo, summary { font-size: 13px; }
   summary { gap: 6px; }
   .samples, .project .meta { font-size: 13px; }
 }
 @media (max-width: 349px) {
   .brand svg { display: none; }
   .project { --pad: 16px; }
-  .more a, summary { font-size: 12px; }
+  .repo, summary { font-size: 12px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { min-height: 320px; }

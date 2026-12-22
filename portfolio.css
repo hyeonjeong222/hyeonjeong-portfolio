@@ -381,6 +381,11 @@ h4 { margin: 28px 0 9px; font-size: 21px; line-height: 1.5; letter-spacing: -.03
 span.repo { color: var(--muted); }
 .more svg { color: var(--mint); }
 figcaption { text-align: center; margin-top: 8px; }
+.sample-set { margin: 0 0 22px; }
+.sample-set h4 { margin: 0 0 10px; font-size: 16px; }
+.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.samples img { width: 100%; height: clamp(100px, 12vw, 150px); object-fit: contain; border-radius: 8px; background: white; }
+.samples figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 /* Project changes and their supporting evidence */
 .troubleshooting { background: var(--paper); color: var(--night); padding-block: clamp(64px, 7.5vw, 120px); }
@@ -396,7 +401,7 @@ figcaption { text-align: center; margin-top: 8px; }
 .case + .case { margin-top: 54px; padding-top: 54px; border-top: 1px solid #152b3230; }
 .case-name { font-size: 17px; font-weight: 750; }
 .case h3 { font-size: clamp(23px, 2.15vw, 32px); line-height: 1.37; margin-top: 6px; letter-spacing: -.045em; text-wrap: balance; }
-.case-story > p { margin-top: 10px; color: #43505a; }
+.case-before { margin-top: 16px; color: #43505a; }
 .case-change { margin-top: 18px; padding: 14px 18px; border-left: 3px solid #137868; background: #e3efe7; }
 .case h4 { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
 .case-change h4 { color: #145b4c; }
@@ -404,9 +409,7 @@ figcaption { text-align: center; margin-top: 8px; }
 .case-proof { min-width: 0; padding: 6px 0 0 clamp(16px, 2vw, 30px); border-left: 1px solid #c7d3cb; }
 .case-proof h4 { color: #34443e; }
 .case-proof > p { color: #465463; font-size: 15px; line-height: 1.7; }
-.case-screen, .samples { margin-top: 14px; }
-.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.samples img { width: 100%; height: 100px; object-fit: contain; border-radius: 8px; background: white; }
+.case-screen { margin-top: 14px; }
 .case .external { color: #006e66; font-weight: 700; font-size: 14px; margin-top: 14px; }
 .case .external:hover { text-decoration: underline; text-underline-offset: 4px; }
 .case .external svg { color: inherit; }
@@ -480,7 +483,6 @@ footer { border-top: 1px solid #ffffff30; justify-content: space-between; paddin
   .skill-grid h3 { font-size: 21px; }
   .skill-grid svg { right: 16px; }
   .overview { gap: 4%; }
-  .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 780px) {
   .brand { font-size: 18px; gap: 6px; }
@@ -575,7 +577,8 @@ footer { border-top: 1px solid #ffffff30; justify-content: space-between; paddin
   .more { font-size: 13px; gap: 0 12px; }
   .project-index { gap: 2px 16px; }
   .stages strong { font-size: 16px; }
-  .samples, .project .meta { font-size: 13px; }
+  .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .samples figcaption, .project .meta { font-size: 13px; }
 }
 @media (max-width: 349px) {
   .brand svg { display: none; }

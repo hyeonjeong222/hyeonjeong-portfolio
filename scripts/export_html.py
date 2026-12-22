@@ -46,11 +46,11 @@ def activity(p):
 
 
 def stage_list(p):
-    rows = "".join(
-        f'<div><dt>{esc(stage)}</dt><dd><strong>{esc(title)}</strong><p>{esc(body)}</p></dd></div>'
-        for stage, title, body in p["stages"]
-    )
-    return f'<dl class="stages">{rows}</dl>'
+    rows = []
+    for stage, title, body in p["stages"]:
+        attr = ' class="maintenance-stage"' if stage == "보수" else ""
+        rows.append(f'<div{attr}><dt>{esc(stage)}</dt><dd><strong>{esc(title)}</strong><p>{esc(body)}</p></dd></div>')
+    return f'<dl class="stages">{"".join(rows)}</dl>'
 
 
 def samples(p):
@@ -61,7 +61,7 @@ def samples(p):
         f'<figcaption>{esc(name)} → {esc(color)}</figcaption></figure>'
         for file, name, color in p["samples"]
     )
-    return f'<div class="sample-set"><h4>원본 사진별 색상 추출 결과</h4><div class="samples">{items}</div></div>'
+    return f'<div class="samples">{items}</div>'
 
 
 def public_link(url, label, classes="external"):
@@ -77,11 +77,13 @@ def repo_link(p):
 
 def project_card(p):
     tags = "".join(f'<li>{esc(item)}</li>' for item in p["stack"])
-    action = ""
-    if "checks" in p:
-        action = f'<a class="case-link" href="#case-{p["id"]}">실행 화면과 검증 기록 <span aria-hidden="true">↓</span></a>'
-    elif "source" in p:
-        action = public_link(p["source"], p["sourceLabel"])
+    actions = []
+    if "maintenance" in p:
+        label = "보수 기록과 색상 샘플" if "samples" in p else "보수·검증 기록"
+        actions.append(f'<a class="case-link" href="#case-{p["id"]}">{label} <span aria-hidden="true">↓</span></a>')
+    if "source" in p and "screenshot" not in p:
+        actions.append(public_link(p["source"], p["sourceLabel"]))
+    actions.append(repo_link(p))
     return f'''        <article class="project" id="{p['id']}">
           <h3 class="stamp">{esc(p['name'])}</h3>
           <div class="overview">
@@ -93,27 +95,41 @@ def project_card(p):
               <ul class="tags" aria-label="프로젝트에 사용한 기술">{tags}</ul>
             </div>
           </div>
-          {stage_list(p)}{samples(p)}
-          <div class="more">{action}{repo_link(p)}</div>
+          {stage_list(p)}{"" if "maintenance" in p else samples(p)}
+          <div class="more">{"".join(actions)}</div>
         </article>'''
 
 
 def case_card(p):
-    rows = "".join(f'<dt>{esc(label)}</dt><dd>{esc(value)}</dd>' for label, value in p["checks"])
+    record = p["maintenance"]
+    visual = samples(p)
+    if "screenshot" in p:
+        visual = f'''<figure class="case-screen">
+              <button class="zoom" aria-label="{esc(p['name'])} 화면 확대" aria-haspopup="dialog">
+                <img src="assets/{p['screenshot']}" width="{p['screenSize'][0]}" height="{p['screenSize'][1]}" alt="{esc(p['caption'])}" loading="lazy">
+                <span aria-hidden="true">＋ 확대</span>
+              </button>
+              <figcaption>{esc(p['caption'])}</figcaption>
+            </figure>'''
+    if "demo" in record:
+        proof_link = public_link(record["demo"], "팀 시연 영상 보기")
+    else:
+        proof_link = public_link(p["source"], p["sourceLabel"])
     return f'''        <article class="case" id="case-{p['id']}">
-          <div>
+          <div class="case-story">
             <a class="case-name" href="#{p['id']}">{esc(p['name'])} <span aria-hidden="true">↑</span></a>
-            <h3>{esc(p['caseTitle'])}</h3>
-            <dl>{rows}</dl>
-            {public_link(p['source'], p['sourceLabel'])}
+            <h3>{esc(record['title'])}</h3>
+            <p>{esc(record['problem'])}</p>
+            <div class="case-change">
+              <h4>내가 바꾼 부분</h4>
+              <p>{esc(record['change'])}</p>
+            </div>
           </div>
-          <figure>
-            <button class="zoom" aria-label="{esc(p['name'])} 화면 확대" aria-haspopup="dialog">
-              <img src="assets/{p['screenshot']}" width="{p['screenSize'][0]}" height="{p['screenSize'][1]}" alt="{esc(p['caption'])}" loading="lazy">
-              <span aria-hidden="true">＋ 확대</span>
-            </button>
-            <figcaption>{esc(p['caption'])}</figcaption>
-          </figure>
+          <div class="case-proof">
+            <h4>{esc(record['evidenceLabel'])}</h4>
+            <p>{esc(record['evidence'])}</p>
+            {visual}{proof_link}
+          </div>
         </article>'''
 
 
@@ -147,12 +163,16 @@ def portfolio_html():
     contents = []
     for number, p in enumerate(projects, start=2):
         contents.append(f'<li><a href="#{p["id"]}">{esc(p["name"])}</a><span>{esc(p["title"])}</span><b>{number:02}</b></li>')
-        evidence = samples(p)
+        evidence = ""
+        if "samples" in p:
+            evidence = f'<div class="sample-set"><h4>원본 사진별 색상 추출 결과</h4>{samples(p)}</div>'
         if "screenshot" in p:
             evidence = (f'<figure class="execution"><img src="assets/{p["screenshot"]}" alt="">'
-                        f'<figcaption><strong>실행 화면과 검증</strong>'
-                        f'{esc(p["checks"][-1][1])}</figcaption></figure>')
+                        f'<figcaption><strong>{esc(p["maintenance"]["evidenceLabel"])}</strong>'
+                        f'{esc(p["maintenance"]["evidence"])}</figcaption></figure>')
         links = []
+        if "maintenance" in p:
+            links.append(f'<a href="{SITE}#case-{p["id"]}">보수·검증 기록</a>')
         if "source" in p:
             links.append(f'<a href="{esc(p["source"])}">{esc(p["sourceLabel"])}</a>')
         links.append('GitHub 저장소 (비공개)' if p.get("privateRepo") else f'<a href="{esc(p["repo"])}">GitHub 저장소</a>')
@@ -213,7 +233,7 @@ def main():
         projects="\n".join(project_card(p) for p in projects),
         project_index="".join(f'<li><a href="#{p["id"]}">{esc(p["name"])}</a></li>' for p in projects),
         activities="\n".join(team_activity(p) for p in projects if p["team"]),
-        cases="\n".join(case_card(p) for p in projects if "checks" in p))
+        cases="\n".join(case_card(p) for p in projects if "maintenance" in p))
     (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     readme = template("README.md.in").substitute(
         github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, projects="\n\n".join(readme_project(p) for p in projects))

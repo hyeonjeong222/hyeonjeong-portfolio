@@ -1,6 +1,6 @@
 # 김현정 · 백엔드 개발자
 
-[**웹 포트폴리오**](https://kimhyeonjeong.vercel.app/) · [오프라인 HTML](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필](https://github.com/hyeonjeong222)
+[**웹 포트폴리오**](https://kimhyeonjeong.vercel.app/) · [보수·검증 기록](https://kimhyeonjeong.vercel.app/#troubleshooting) · [오프라인 HTML](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필](https://github.com/hyeonjeong222)
 
 [![김현정의 포트폴리오 첫 화면](assets/portfolio-preview.png)](https://kimhyeonjeong.vercel.app/)
 
@@ -70,7 +70,7 @@
 - **사용 · 사진 속 옷과 다르게 나온 대표색**　직접 옷 사진을 올려 보니 처음에는 눈으로 본 옷의 색과 추출된 대표색이 달랐습니다. 옷끼리 비교할 때 기준이 되는 값이라 대표색을 정하는 방식부터 다시 살폈습니다.
 - **보수 · 픽셀별 색을 모아 대표색 계산**　옷 영역 안에서 픽셀마다 색상값을 읽고, 이렇게 모은 값의 통계로 대표색을 정하도록 추출 방식을 바꿨습니다. 별도로 옷 영역 분리 전의 합성 샘플 4장을 색상 추출기에 넣어 보니 네이비·버건디는 지정색과 일치했고 카키·분홍은 차이가 남았습니다.
 
-[GitHub 저장소](https://github.com/jhoh-0v/wearhouse-public)
+[GitHub 저장소](https://github.com/jhoh-0v/wearhouse-public) · [대표색 추출 코드](https://github.com/jhoh-0v/wearhouse-public/blob/main/ai/inference/dominant_color_extractor.py)
 
 ### Manualmind · 신입 직원의 질문에서 사내 규정 원문까지
 

@@ -1,6 +1,6 @@
 # 김현정 · $role
 
-[**웹 포트폴리오**]($site) · [오프라인 HTML](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필]($github)
+[**웹 포트폴리오**]($site) · [보수·검증 기록](${site}#troubleshooting) · [오프라인 HTML](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필]($github)
 
 [![김현정의 포트폴리오 첫 화면](assets/portfolio-preview.png)]($site)
 

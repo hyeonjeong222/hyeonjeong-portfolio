@@ -49,7 +49,7 @@
       <a href="#experience">경험</a>
       <a href="#skills">기술</a>
       <a href="#projects">프로젝트</a>
-      <a href="#troubleshooting">검증 기록</a>
+      <a href="#troubleshooting">보수·검증 기록</a>
       <a href="#contact">연락처</a>
     </nav>
   </header>
@@ -175,8 +175,8 @@
               <ul class="tags" aria-label="프로젝트에 사용한 기술"><li>JavaScript</li><li>XLSX</li><li>Python</li></ul>
             </div>
           </div>
-          <dl class="stages"><div><dt>기획</dt><dd><strong>출고 직원이 반복하던 일</strong><p>직원은 쇼핑몰마다 주문 엑셀을 열어 택배사 양식에 맞춰야 했습니다. 접수할 때는 세 곳의 주문을 한 파일로 모으고, 발송할 때는 송장번호를 다시 쇼핑몰별로 나눌 방법이 필요했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>주문에서 송장번호까지</strong><p>열 제목을 읽어 수취인·주소·연락처를 롯데택배 양식에 맞췄습니다. 발급된 송장번호는 원래 주문에 연결하고, 완성된 엑셀을 다시 읽어 주문번호와 송장번호가 맞는지 검사했습니다.</p></dd></div><div><dt>사용</dt><dd><strong>현장 직원의 반응</strong><p>송장 업무에 사용한 직원은 주문 파일만 올리면 택배 접수 엑셀이 만들어져 편하다고 전했습니다. 예전처럼 여러 파일을 하나씩 열어 같은 작업을 반복할 필요가 없어졌습니다.</p></dd></div><div><dt>보수</dt><dd><strong>구매자와 수취인이 다른 주문</strong><p>연락처를 열 위치로 판단하면 구매자 번호가 들어갈 수 있습니다. 수취인 연락처를 열 제목으로 찾고, 구매자 번호만 있거나 수취인 열이 중복되면 다운로드를 막도록 고쳤습니다.</p></dd></div></dl>
-          <div class="more"><a class="case-link" href="#case-locallotte">실행 화면과 검증 기록 <span aria-hidden="true">↓</span></a><a class="repo external" href="https://github.com/hyeonjeong222/locallotte" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <dl class="stages"><div><dt>기획</dt><dd><strong>출고 직원이 반복하던 일</strong><p>직원은 쇼핑몰마다 주문 엑셀을 열어 택배사 양식에 맞춰야 했습니다. 접수할 때는 세 곳의 주문을 한 파일로 모으고, 발송할 때는 송장번호를 다시 쇼핑몰별로 나눌 방법이 필요했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>주문에서 송장번호까지</strong><p>열 제목을 읽어 수취인·주소·연락처를 롯데택배 양식에 맞췄습니다. 발급된 송장번호는 원래 주문에 연결하고, 완성된 엑셀을 다시 읽어 주문번호와 송장번호가 맞는지 검사했습니다.</p></dd></div><div><dt>사용</dt><dd><strong>현장 직원의 반응</strong><p>송장 업무에 사용한 직원은 주문 파일만 올리면 택배 접수 엑셀이 만들어져 편하다고 전했습니다. 예전처럼 여러 파일을 하나씩 열어 같은 작업을 반복할 필요가 없어졌습니다.</p></dd></div><div class="maintenance-stage"><dt>보수</dt><dd><strong>구매자와 수취인이 다른 주문</strong><p>연락처를 열 위치로 판단하면 구매자 번호가 들어갈 수 있습니다. 수취인 연락처를 열 제목으로 찾고, 구매자 번호만 있거나 수취인 열이 중복되면 다운로드를 막도록 고쳤습니다.</p></dd></div></dl>
+          <div class="more"><a class="case-link" href="#case-locallotte">보수·검증 기록 <span aria-hidden="true">↓</span></a><a class="repo external" href="https://github.com/hyeonjeong222/locallotte" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </article>
         <article class="project" id="review-desk">
           <h3 class="stamp">Review Desk</h3>
@@ -189,8 +189,8 @@
               <ul class="tags" aria-label="프로젝트에 사용한 기술"><li>Node.js</li><li>JavaScript</li><li>OpenAI API</li><li>Playwright</li></ul>
             </div>
           </div>
-          <dl class="stages"><div><dt>기획</dt><dd><strong>읽은 자리에서 바로 답하는 리뷰 목록</strong><p>처음 만들고 싶었던 것은 흩어진 리뷰를 한눈에 보고 고객에게 답할 수 있는 도구였습니다. 판매자가 응대할 건을 고른 뒤 다른 채널 화면을 다시 열지 않고 그 자리에서 답글을 쓰도록 했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>판매 채널을 한 화면에 연결</strong><p>Node.js로 판매 채널을 연결해 리뷰와 문의를 모았습니다. 문의를 열면 고객의 최근 질문과 이전 응대 내용, 상품 정보를 함께 볼 수 있고, 답글 등록을 지원하는 채널에서는 확인한 문구를 전송할 수 있습니다.</p></dd></div><div><dt>사용</dt><dd><strong>직접 답해 보고 추가한 AI 초안</strong><p>처음에는 리뷰를 읽고 빈 편집창에 답글을 직접 썼습니다. 답할 때 참고할 첫 문장이 있으면 좋겠다고 느껴, OpenAI API로 답변 초안을 제안하고 판매자가 고칠 수 있게 했습니다.</p></dd></div><div><dt>보수</dt><dd><strong>내가 먼저 쓴 답글도 다듬을 수 있게</strong><p>쓰다 보니 고객에게 전하고 싶은 내용은 이미 있고 표현만 다듬고 싶을 때도 있었습니다. 그래서 짧게 적은 제 문장을 AI가 다듬어 편집창에 돌려주는 기능을 추가했습니다. 다듬기만 했을 때는 저장이나 전송이 일어나지 않습니다.</p></dd></div></dl>
-          <div class="more"><a class="case-link" href="#case-review-desk">실행 화면과 검증 기록 <span aria-hidden="true">↓</span></a><a class="repo external" href="https://github.com/hyeonjeong222/teawest-review-desk" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <dl class="stages"><div><dt>기획</dt><dd><strong>읽은 자리에서 바로 답하는 리뷰 목록</strong><p>처음 만들고 싶었던 것은 흩어진 리뷰를 한눈에 보고 고객에게 답할 수 있는 도구였습니다. 판매자가 응대할 건을 고른 뒤 다른 채널 화면을 다시 열지 않고 그 자리에서 답글을 쓰도록 했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>판매 채널을 한 화면에 연결</strong><p>Node.js로 판매 채널을 연결해 리뷰와 문의를 모았습니다. 문의를 열면 고객의 최근 질문과 이전 응대 내용, 상품 정보를 함께 볼 수 있고, 답글 등록을 지원하는 채널에서는 확인한 문구를 전송할 수 있습니다.</p></dd></div><div><dt>사용</dt><dd><strong>직접 답해 보고 추가한 AI 초안</strong><p>처음에는 리뷰를 읽고 빈 편집창에 답글을 직접 썼습니다. 답할 때 참고할 첫 문장이 있으면 좋겠다고 느껴, OpenAI API로 답변 초안을 제안하고 판매자가 고칠 수 있게 했습니다.</p></dd></div><div class="maintenance-stage"><dt>보수</dt><dd><strong>내가 먼저 쓴 답글도 다듬을 수 있게</strong><p>쓰다 보니 고객에게 전하고 싶은 내용은 이미 있고 표현만 다듬고 싶을 때도 있었습니다. 그래서 짧게 적은 제 문장을 AI가 다듬어 편집창에 돌려주는 기능을 추가했습니다. 다듬기만 했을 때는 저장이나 전송이 일어나지 않습니다.</p></dd></div></dl>
+          <div class="more"><a class="case-link" href="#case-review-desk">보수·검증 기록 <span aria-hidden="true">↓</span></a><a class="repo external" href="https://github.com/hyeonjeong222/teawest-review-desk" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </article>
         <article class="project" id="wearhouse">
           <h3 class="stamp">WearHouse</h3>
@@ -203,8 +203,8 @@
               <ul class="tags" aria-label="프로젝트에 사용한 기술"><li>Python</li><li>OpenCV</li><li>React Native</li><li>Spring Boot</li></ul>
             </div>
           </div>
-          <dl class="stages"><div><dt>기획</dt><dd><strong>이미 가진 옷에서 조합 찾기</strong><p>사용자가 셔츠와 바지를 찍어 올리면 팀 서비스가 사진 속 옷만 인식하고, 등록한 옷들을 비교해 함께 입을 조합을 추천합니다. 바닥이나 벽의 색이 옷의 특징으로 기록되지 않게 하는 것이 제 과제였습니다.</p></dd></div><div><dt>제작</dt><dd><strong>사진에서 옷 영역과 대표색 추출</strong><p>Python과 OpenCV로 먼저 옷이 차지하는 영역을 분리했습니다. 그 영역 안의 픽셀에서 대표색을 구해, 서로 다른 배경에서 찍은 옷도 옷 자체의 색을 기준으로 비교할 수 있게 했습니다.</p></dd></div><div><dt>사용</dt><dd><strong>사진 속 옷과 다르게 나온 대표색</strong><p>직접 옷 사진을 올려 보니 처음에는 눈으로 본 옷의 색과 추출된 대표색이 달랐습니다. 옷끼리 비교할 때 기준이 되는 값이라 대표색을 정하는 방식부터 다시 살폈습니다.</p></dd></div><div><dt>보수</dt><dd><strong>픽셀별 색을 모아 대표색 계산</strong><p>옷 영역 안에서 픽셀마다 색상값을 읽고, 이렇게 모은 값의 통계로 대표색을 정하도록 추출 방식을 바꿨습니다. 별도로 옷 영역 분리 전의 합성 샘플 4장을 색상 추출기에 넣어 보니 네이비·버건디는 지정색과 일치했고 카키·분홍은 차이가 남았습니다.</p></dd></div></dl><div class="sample-set"><h4>원본 사진별 색상 추출 결과</h4><div class="samples"><figure><img src="assets/sample-navy-shirt.jpg" alt="" width="180" height="180"><figcaption>네이비 셔츠 → navy</figcaption></figure><figure><img src="assets/sample-burgundy-knit.jpg" alt="" width="180" height="180"><figcaption>버건디 니트 → burgundy</figcaption></figure><figure><img src="assets/sample-khaki-trousers.jpg" alt="" width="180" height="180"><figcaption>카키 바지 → brown</figcaption></figure><figure><img src="assets/sample-pink-cardigan.jpg" alt="" width="180" height="180"><figcaption>분홍 카디건 → gray</figcaption></figure></div></div>
-          <div class="more"><a class="repo external" href="https://github.com/jhoh-0v/wearhouse-public" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <dl class="stages"><div><dt>기획</dt><dd><strong>이미 가진 옷에서 조합 찾기</strong><p>사용자가 셔츠와 바지를 찍어 올리면 팀 서비스가 사진 속 옷만 인식하고, 등록한 옷들을 비교해 함께 입을 조합을 추천합니다. 바닥이나 벽의 색이 옷의 특징으로 기록되지 않게 하는 것이 제 과제였습니다.</p></dd></div><div><dt>제작</dt><dd><strong>사진에서 옷 영역과 대표색 추출</strong><p>Python과 OpenCV로 먼저 옷이 차지하는 영역을 분리했습니다. 그 영역 안의 픽셀에서 대표색을 구해, 서로 다른 배경에서 찍은 옷도 옷 자체의 색을 기준으로 비교할 수 있게 했습니다.</p></dd></div><div><dt>사용</dt><dd><strong>사진 속 옷과 다르게 나온 대표색</strong><p>직접 옷 사진을 올려 보니 처음에는 눈으로 본 옷의 색과 추출된 대표색이 달랐습니다. 옷끼리 비교할 때 기준이 되는 값이라 대표색을 정하는 방식부터 다시 살폈습니다.</p></dd></div><div class="maintenance-stage"><dt>보수</dt><dd><strong>픽셀별 색을 모아 대표색 계산</strong><p>옷 영역 안에서 픽셀마다 색상값을 읽고, 이렇게 모은 값의 통계로 대표색을 정하도록 추출 방식을 바꿨습니다. 별도로 옷 영역 분리 전의 합성 샘플 4장을 색상 추출기에 넣어 보니 네이비·버건디는 지정색과 일치했고 카키·분홍은 차이가 남았습니다.</p></dd></div></dl>
+          <div class="more"><a class="case-link" href="#case-wearhouse">보수 기록과 색상 샘플 <span aria-hidden="true">↓</span></a><a class="external" href="https://github.com/jhoh-0v/wearhouse-public/blob/main/ai/inference/dominant_color_extractor.py" target="_blank" rel="noopener noreferrer">대표색 추출 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="repo external" href="https://github.com/jhoh-0v/wearhouse-public" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </article>
         <article class="project" id="manualmind">
           <h3 class="stamp">Manualmind</h3>
@@ -217,8 +217,8 @@
               <ul class="tags" aria-label="프로젝트에 사용한 기술"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>pgvector</li></ul>
             </div>
           </div>
-          <dl class="stages"><div><dt>기획</dt><dd><strong>규정 이름을 모르는 신입 직원</strong><p>신입 직원은 규정 이름을 몰라도 자신의 말로 질문하고 답변의 근거를 찾을 수 있어야 했습니다. 그러려면 먼저 관리자가 최신 매뉴얼을 올리고, 그 문서가 검색에 쓸 수 있는 상태인지 확인할 수 있어야 했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>뜻과 명칭을 함께 검색</strong><p>팀은 매뉴얼을 제목과 문단 단위로 나눈 뒤 두 방식으로 검색했습니다. pgvector로는 뜻이 비슷한 구절을, 키워드 검색으로는 정확한 규정명이 담긴 구절을 찾아 답변과 원문 인용을 함께 보여 줍니다.</p></dd></div><div><dt>사용</dt><dd><strong>관리자로 매뉴얼을 직접 등록해 보니</strong><p>AI API를 연결한 뒤 관리자 화면에서 매뉴얼을 올려 봤습니다. 문서 파일이 업로드되지 않는 경우가 있어서, 직원이 질문을 입력하기 전부터 서비스 이용이 막힌다는 점을 확인했습니다.</p></dd></div><div><dt>보수</dt><dd><strong>파일 업로드와 DB 문자 처리 수정</strong><p>저는 매뉴얼 파일의 업로드 실패와 데이터베이스에서 문자를 처리할 때 생기던 오류를 고쳤습니다. 현재 관리자 화면에서는 원본 업로드, 텍스트·표 추출, 검색 데이터 생성 중 어느 단계까지 진행됐는지 확인할 수 있습니다.</p></dd></div></dl>
-          <div class="more"><a class="external" href="https://github.com/hyeonjeong222/ai-project/blob/main/components/admin/document-upload.tsx" target="_blank" rel="noopener noreferrer">관리자 문서 등록 화면 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="repo external" href="https://github.com/hyeonjeong222/ai-project" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <dl class="stages"><div><dt>기획</dt><dd><strong>규정 이름을 모르는 신입 직원</strong><p>신입 직원은 규정 이름을 몰라도 자신의 말로 질문하고 답변의 근거를 찾을 수 있어야 했습니다. 그러려면 먼저 관리자가 최신 매뉴얼을 올리고, 그 문서가 검색에 쓸 수 있는 상태인지 확인할 수 있어야 했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>뜻과 명칭을 함께 검색</strong><p>팀은 매뉴얼을 제목과 문단 단위로 나눈 뒤 두 방식으로 검색했습니다. pgvector로는 뜻이 비슷한 구절을, 키워드 검색으로는 정확한 규정명이 담긴 구절을 찾아 답변과 원문 인용을 함께 보여 줍니다.</p></dd></div><div><dt>사용</dt><dd><strong>관리자로 매뉴얼을 직접 등록해 보니</strong><p>AI API를 연결한 뒤 관리자 화면에서 매뉴얼을 올려 봤습니다. 문서 파일이 업로드되지 않는 경우가 있어서, 직원이 질문을 입력하기 전부터 서비스 이용이 막힌다는 점을 확인했습니다.</p></dd></div><div class="maintenance-stage"><dt>보수</dt><dd><strong>파일 업로드와 DB 문자 처리 수정</strong><p>저는 매뉴얼 파일의 업로드 실패와 데이터베이스에서 문자를 처리할 때 생기던 오류를 고쳤습니다. 현재 관리자 화면에서는 원본 업로드, 텍스트·표 추출, 검색 데이터 생성 중 어느 단계까지 진행됐는지 확인할 수 있습니다.</p></dd></div></dl>
+          <div class="more"><a class="case-link" href="#case-manualmind">보수·검증 기록 <span aria-hidden="true">↓</span></a><a class="external" href="https://github.com/hyeonjeong222/ai-project/blob/main/components/admin/document-upload.tsx" target="_blank" rel="noopener noreferrer">관리자 문서 등록 화면 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="repo external" href="https://github.com/hyeonjeong222/ai-project" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </article>
         <article class="project" id="ai-bridge">
           <h3 class="stamp">AI Bridge</h3>
@@ -231,44 +231,106 @@
               <ul class="tags" aria-label="프로젝트에 사용한 기술"><li>Electron</li><li>JavaScript</li><li>BM25</li></ul>
             </div>
           </div>
-          <dl class="stages"><div><dt>기획</dt><dd><strong>예시 다음에는 혼자 할 수 있을까</strong><p>메일이나 엑셀 예시를 본 초보자가 자기 파일로 돌아가면 어떤 요청부터 써야 할지 막힐 수 있습니다. 그래서 사용자가 자신이 맡은 업무를 그대로 연습 과제로 가져올 수 있는 도구를 제안했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>팀이 구현한 학습 도구</strong><p>팀은 Electron 앱에서 실제 ChatGPT 대화와 생성 파일을 연결했습니다. 코치는 학습자가 쓴 요청과 결과를 보고, BM25로 관련 교육 자료의 문단을 찾아 피드백에 활용합니다.</p></dd></div><div><dt>사용</dt><dd><strong>화살표를 따라 기능을 익히는 실습</strong><p>학습자는 실제 ChatGPT 화면에서 화살표가 가리키는 위치에 마우스를 가져갑니다. 그 자리에 뜨는 설명을 읽고 자료를 첨부하거나 요청을 작성합니다. 이어지는 독립 실습에서는 스스로 과제를 수행합니다.</p></dd></div><div><dt>보수</dt><dd><strong>학습 안내를 실제 기능 옆에 표시</strong><p>가장 어려웠던 일은 ‘내 업무 파일로 배운다’는 주제를 실제 학습 화면으로 옮기는 것이었습니다. 처음 구상한 안내 방식을 다시 잡아, 초보자가 기능의 위치와 쓰임을 같은 자리에서 확인하도록 화살표와 설명을 배치했습니다.</p></dd></div></dl>
-          <div class="more"><a class="external" href="https://github.com/jhoh-0v/AI-Bridge/blob/main/README.md" target="_blank" rel="noopener noreferrer">팀의 실습 시연과 검증 기록 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="repo external" href="https://github.com/jhoh-0v/AI-Bridge" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <dl class="stages"><div><dt>기획</dt><dd><strong>예시 다음에는 혼자 할 수 있을까</strong><p>메일이나 엑셀 예시를 본 초보자가 자기 파일로 돌아가면 어떤 요청부터 써야 할지 막힐 수 있습니다. 그래서 사용자가 자신이 맡은 업무를 그대로 연습 과제로 가져올 수 있는 도구를 제안했습니다.</p></dd></div><div><dt>제작</dt><dd><strong>팀이 구현한 학습 도구</strong><p>팀은 Electron 앱에서 실제 ChatGPT 대화와 생성 파일을 연결했습니다. 코치는 학습자가 쓴 요청과 결과를 보고, BM25로 관련 교육 자료의 문단을 찾아 피드백에 활용합니다.</p></dd></div><div><dt>사용</dt><dd><strong>화살표를 따라 기능을 익히는 실습</strong><p>학습자는 실제 ChatGPT 화면에서 화살표가 가리키는 위치에 마우스를 가져갑니다. 그 자리에 뜨는 설명을 읽고 자료를 첨부하거나 요청을 작성합니다. 이어지는 독립 실습에서는 스스로 과제를 수행합니다.</p></dd></div><div class="maintenance-stage"><dt>보수</dt><dd><strong>학습 안내를 실제 기능 옆에 표시</strong><p>가장 어려웠던 일은 ‘내 업무 파일로 배운다’는 주제를 실제 학습 화면으로 옮기는 것이었습니다. 처음 구상한 안내 방식을 다시 잡아, 초보자가 기능의 위치와 쓰임을 같은 자리에서 확인하도록 화살표와 설명을 배치했습니다.</p></dd></div></dl>
+          <div class="more"><a class="case-link" href="#case-ai-bridge">보수·검증 기록 <span aria-hidden="true">↓</span></a><a class="external" href="https://github.com/jhoh-0v/AI-Bridge/blob/main/README.md" target="_blank" rel="noopener noreferrer">팀의 실습 시연과 검증 기록 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="repo external" href="https://github.com/jhoh-0v/AI-Bridge" target="_blank" rel="noopener noreferrer">GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </article>
       </div>
     </section>
 
     <section id="troubleshooting" class="troubleshooting" aria-labelledby="cases-heading">
       <div class="wrap">
-        <h2 id="cases-heading">검증 기록<span>.</span></h2>
+        <h2 id="cases-heading">보수·검증 기록<span>.</span></h2>
         <article class="case" id="case-locallotte">
-          <div>
+          <div class="case-story">
             <a class="case-name" href="#locallotte">송장 작업실 <span aria-hidden="true">↑</span></a>
-            <h3>배송 안내가 수취인에게 가는지 확인했습니다</h3>
-            <dl><dt>입력 사례</dt><dd>네이버·쿠팡 주문 엑셀에서 열 순서를 바꾸거나, 구매자 연락처와 수취인 연락처를 나란히 넣었습니다.</dd><dt>기대 결과</dt><dd>수취인 열이 하나면 그 번호를 택배사 양식에 옮깁니다. 어느 번호를 쓸지 확정할 수 없으면 파일 생성을 중단합니다.</dd><dt>검증 기록</dt><dd>주문 입력 테스트 7개가 통과했습니다. 화면 예시에서는 세 쇼핑몰의 가상 주문 6건을 접수 엑셀 하나로 변환했습니다.</dd></dl>
-            <a class="external" href="https://github.com/hyeonjeong222/locallotte/blob/main/tests/order-shipping.test.cjs" target="_blank" rel="noopener noreferrer">주문 입력 테스트 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <h3>수취인 번호가 모호하면 접수 파일 다운로드를 막았습니다</h3>
+            <p>구매자와 수취인이 다른 주문에서 엑셀 열 순서까지 바뀌면, 구매자 번호가 배송 연락처로 들어갈 수 있었습니다.</p>
+            <div class="case-change">
+              <h4>내가 바꾼 부분</h4>
+              <p>엑셀의 열 제목으로 수취인 연락처를 찾도록 바꿨습니다. 구매자 번호만 있거나 수취인 연락처 열이 중복되면 접수 파일을 내려받을 수 없게 했습니다.</p>
+            </div>
           </div>
-          <figure>
-            <button class="zoom" aria-label="송장 작업실 화면 확대" aria-haspopup="dialog">
-              <img src="assets/locallotte-orders.png" width="1050" height="577" alt="롯데택배 접수 파일 미리보기 · 세 쇼핑몰의 가상 주문 6건" loading="lazy">
-              <span aria-hidden="true">＋ 확대</span>
-            </button>
-            <figcaption>롯데택배 접수 파일 미리보기 · 세 쇼핑몰의 가상 주문 6건</figcaption>
-          </figure>
+          <div class="case-proof">
+            <h4>주문 입력 테스트</h4>
+            <p>네이버·쿠팡 주문 파일의 열 순서를 바꾸거나 수취인 연락처 열을 중복한 경우를 포함해 7개 테스트가 통과했습니다. 별도로 세 쇼핑몰의 가상 주문 6건을 접수 엑셀 하나로 변환했습니다.</p>
+            <figure class="case-screen">
+              <button class="zoom" aria-label="송장 작업실 화면 확대" aria-haspopup="dialog">
+                <img src="assets/locallotte-orders.png" width="1050" height="577" alt="롯데택배 접수 파일 미리보기 · 세 쇼핑몰의 가상 주문 6건" loading="lazy">
+                <span aria-hidden="true">＋ 확대</span>
+              </button>
+              <figcaption>롯데택배 접수 파일 미리보기 · 세 쇼핑몰의 가상 주문 6건</figcaption>
+            </figure><a class="external" href="https://github.com/hyeonjeong222/locallotte/blob/main/tests/order-shipping.test.cjs" target="_blank" rel="noopener noreferrer">주문 입력 테스트 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </article>
         <article class="case" id="case-review-desk">
-          <div>
+          <div class="case-story">
             <a class="case-name" href="#review-desk">Review Desk <span aria-hidden="true">↑</span></a>
-            <h3>이미 답변한 리뷰에 예전 초안이 남지 않게 했습니다</h3>
-            <dl><dt>입력 사례</dt><dd>한 사람이 초안을 다듬는 동안 다른 사람이 같은 리뷰에 답글을 등록하는 상황을 테스트로 재현했습니다.</dd><dt>기대 결과</dt><dd>먼저 등록된 답글을 유지하고 뒤늦게 완성된 초안을 폐기합니다. 문장 다듬기만 실행한 경우에는 저장과 전송이 일어나지 않아야 합니다.</dd><dt>검증 기록</dt><dd>초안 다듬기 테스트 5개가 통과했습니다. 화면 예시에는 가상 리뷰와 직접 편집할 수 있는 예시 답글을 사용했습니다.</dd></dl>
-            <a class="external" href="https://github.com/hyeonjeong222/teawest-review-desk/blob/main/tests/draft-refinement.test.js" target="_blank" rel="noopener noreferrer">초안 다듬기 테스트 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <h3>판매자가 먼저 쓴 답글을 AI가 다듬는 기능을 추가했습니다</h3>
+            <p>AI 초안을 추가한 뒤 직접 답해 보니, 고객에게 할 말은 정해져 있고 제가 적은 문장의 표현만 다듬고 싶을 때가 있었습니다.</p>
+            <div class="case-change">
+              <h4>내가 바꾼 부분</h4>
+              <p>편집창에 쓴 답글을 AI가 다듬어 같은 창에 돌려주도록 했습니다. 다듬기와 저장·전송을 분리하고, 기다리는 사이 다른 사람이 답글을 등록하면 뒤늦게 도착한 초안을 버리도록 고쳤습니다.</p>
+            </div>
           </div>
-          <figure>
-            <button class="zoom" aria-label="Review Desk 화면 확대" aria-haspopup="dialog">
-              <img src="assets/review-desk-draft.png" width="1098" height="897" alt="리뷰 목록과 답글 편집 화면 · 가상 리뷰와 예시 답글" loading="lazy">
-              <span aria-hidden="true">＋ 확대</span>
-            </button>
-            <figcaption>리뷰 목록과 답글 편집 화면 · 가상 리뷰와 예시 답글</figcaption>
-          </figure>
+          <div class="case-proof">
+            <h4>답글 다듬기 테스트</h4>
+            <p>다듬기만 하면 답글이 저장·전송되지 않고, 이미 답글이 등록된 리뷰에서는 뒤늦은 초안이 폐기되는지 확인했습니다. 초안 다듬기 테스트 5개가 통과했습니다.</p>
+            <figure class="case-screen">
+              <button class="zoom" aria-label="Review Desk 화면 확대" aria-haspopup="dialog">
+                <img src="assets/review-desk-draft.png" width="1098" height="897" alt="리뷰 목록과 답글 편집 화면 · 가상 리뷰와 예시 답글" loading="lazy">
+                <span aria-hidden="true">＋ 확대</span>
+              </button>
+              <figcaption>리뷰 목록과 답글 편집 화면 · 가상 리뷰와 예시 답글</figcaption>
+            </figure><a class="external" href="https://github.com/hyeonjeong222/teawest-review-desk/blob/main/tests/draft-refinement.test.js" target="_blank" rel="noopener noreferrer">초안 다듬기 테스트 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="case" id="case-wearhouse">
+          <div class="case-story">
+            <a class="case-name" href="#wearhouse">WearHouse <span aria-hidden="true">↑</span></a>
+            <h3>옷의 대표색을 픽셀별 색상값으로 다시 계산했습니다</h3>
+            <p>옷 사진을 직접 올려 보니 추출된 대표색이 눈으로 본 옷의 색과 달랐습니다. 옷끼리 비교하는 데 쓸 값이라 추출 방식부터 다시 살폈습니다.</p>
+            <div class="case-change">
+              <h4>내가 바꾼 부분</h4>
+              <p>사진에서 옷 영역을 분리한 뒤 그 안의 픽셀마다 색상값을 읽고, 모은 값의 통계로 대표색을 정하도록 방식을 바꿨습니다.</p>
+            </div>
+          </div>
+          <div class="case-proof">
+            <h4>색상 추출기 단독 검증</h4>
+            <p>옷 영역을 분리하기 전의 합성 샘플 원본 4장을 추출기에 넣었습니다. 네이비 셔츠와 버건디 니트는 지정색과 일치했고, 카키 바지는 갈색, 분홍 카디건은 회색으로 나왔습니다.</p>
+            <div class="samples"><figure><img src="assets/sample-navy-shirt.jpg" alt="" width="180" height="180"><figcaption>네이비 셔츠 → navy</figcaption></figure><figure><img src="assets/sample-burgundy-knit.jpg" alt="" width="180" height="180"><figcaption>버건디 니트 → burgundy</figcaption></figure><figure><img src="assets/sample-khaki-trousers.jpg" alt="" width="180" height="180"><figcaption>카키 바지 → brown</figcaption></figure><figure><img src="assets/sample-pink-cardigan.jpg" alt="" width="180" height="180"><figcaption>분홍 카디건 → gray</figcaption></figure></div><a class="external" href="https://github.com/jhoh-0v/wearhouse-public/blob/main/ai/inference/dominant_color_extractor.py" target="_blank" rel="noopener noreferrer">대표색 추출 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="case" id="case-manualmind">
+          <div class="case-story">
+            <a class="case-name" href="#manualmind">Manualmind <span aria-hidden="true">↑</span></a>
+            <h3>매뉴얼 업로드 실패와 DB 문자 오류를 고쳤습니다</h3>
+            <p>AI API를 연결한 뒤 관리자 화면에서 직접 매뉴얼을 올려 봤습니다. 파일이 등록되지 않으면 직원이 질문해도 그 매뉴얼을 답변에 활용할 수 없었습니다.</p>
+            <div class="case-change">
+              <h4>내가 바꾼 부분</h4>
+              <p>문서 등록 과정에서 파일이 올라가지 않던 문제를 고쳤습니다. 데이터베이스에서 문자를 처리할 때 생기던 오류도 함께 수정했습니다.</p>
+            </div>
+          </div>
+          <div class="case-proof">
+            <h4>관리자 화면 구현 자료</h4>
+            <p>문서 등록 화면 코드에서 원본 파일 업로드, 텍스트·표 추출, 검색 데이터 생성 등 단계별로 표시하는 처리 상태를 확인할 수 있습니다.</p>
+            <a class="external" href="https://github.com/hyeonjeong222/ai-project/blob/main/components/admin/document-upload.tsx" target="_blank" rel="noopener noreferrer">관리자 문서 등록 화면 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="case" id="case-ai-bridge">
+          <div class="case-story">
+            <a class="case-name" href="#ai-bridge">AI Bridge <span aria-hidden="true">↑</span></a>
+            <h3>기능 설명을 실제 ChatGPT 화면 위로 옮겼습니다</h3>
+            <p>자기 업무 파일로 배운다는 주제를 정한 뒤, 초보자에게 화면 속 기능의 위치와 쓰임을 어떻게 설명할지가 가장 어려웠습니다.</p>
+            <div class="case-change">
+              <h4>내가 바꾼 부분</h4>
+              <p>학습 안내 방식을 다시 설계했습니다. 실제 ChatGPT 화면에서 화살표가 기능을 가리키고, 그 위치에 마우스를 가져가면 설명이 나타나도록 했습니다.</p>
+            </div>
+          </div>
+          <div class="case-proof">
+            <h4>팀 시연 자료</h4>
+            <p>팀이 실습 과정을 담아 공개한 2분 30초 분량의 시연 영상입니다.</p>
+            <a class="external" href="https://github.com/jhoh-0v/AI-Bridge/blob/main/발표자료/시연영상/AI-Bridge-시연영상-2분30초.mp4" target="_blank" rel="noopener noreferrer">팀 시연 영상 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </article>
       </div>
     </section>

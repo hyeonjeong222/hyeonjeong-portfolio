@@ -1,18 +1,20 @@
 # 김현정 AI/AX 풀스택 개발 포트폴리오
 
-[단일 HTML 포트폴리오 열기](output/김현정_포트폴리오.html) · [공개용 이력서 열기](output/pdf/resume.pdf) · [편집용 웹 페이지 열기](index.html) · [기존 포트폴리오 PDF 열기](output/pdf/portfolio.pdf)
+[단일 HTML 포트폴리오 열기](output/김현정_포트폴리오.html) · [공개용 이력서 열기](output/pdf/resume.pdf) · [편집용 웹 페이지 열기](index.html) · [포트폴리오 PDF 열기](output/pdf/portfolio.pdf)
 
-공개용 이력서와 HTML에 연락처는 GitHub만 표시한다. `python scripts/export_html.py --resume`을 실행하면 이력서와 HTML을 함께 갱신한다. 단일 HTML에는 이력서와 이미지가 포함된다.
+공개용 연락처는 GitHub다. 프로젝트 본문은 `projects.js`에서 수정하고, `python scripts/export_html.py --resume --portfolio`로 웹 페이지와 README, 이력서와 포트폴리오 PDF를 함께 갱신한다.
 
 ## 사례 순서와 개인 기여
 
 | 순서 | 활동 | 프로젝트 | 반영한 기여 |
 | --- | --- | --- | --- |
-| 1 | 캡스톤 디자인 · 팀 | [WearHouse](https://github.com/jhoh-0v/wearhouse) · 내 옷으로 코디 추천 | 주제 제안, 사진에서 옷 영역 분리 및 대표색 추출 |
-| 2 | 휴먼AI 부트캠프 · 팀 · 교내 은상 | [Manualmind](https://github.com/hyeonjeong222/ai-project) | 주제 제안, 프런트엔드 디자인을 제외한 서비스 구현 전반에 참여 |
-| 3 | 교내 해커톤 · 팀 · 동상 | [AI Bridge](https://github.com/jhoh-0v/AI-Bridge) | 주제 제안 |
-| 4 | 개인 | [Review Desk](https://github.com/hyeonjeong222/teawest-review-desk) | 판매 채널 연동, 리뷰·문의 관리, GPT 초안 작성·확인·등록 |
-| 5 | 개인 | [송장 작업실](https://github.com/hyeonjeong222/locallotte) | 주문 파일 파싱, 양식 변환, 송장 연결과 재검증 |
+| 1 | 개인 | [송장 작업실](https://github.com/hyeonjeong222/locallotte) | 주문 양식 변환, 송장번호 연결, 수취인 열 검증과 현장 직원 사용 사례 |
+| 2 | 개인 | [Review Desk](https://github.com/hyeonjeong222/teawest-review-desk) | 판매 채널 연동, 리뷰·문의 관리, GPT 초안 작성·확인·등록 |
+| 3 | 캡스톤 디자인 · 팀 | WearHouse (비공개) · 내 옷으로 코디 추천 | 주제 제안, 사진에서 옷 영역 분리 및 대표색 추출 |
+| 4 | 휴먼AI 부트캠프 · 팀 · 교내 은상 | [Manualmind](https://github.com/hyeonjeong222/ai-project) | 주제 제안, 프런트엔드 디자인을 제외한 서비스 구현 전반에 참여 |
+| 5 | 교내 해커톤 · 팀 · 동상 | [AI Bridge](https://github.com/jhoh-0v/AI-Bridge) | 자신의 업무 파일로 ChatGPT를 연습하는 학습 도구 제안 |
+
+송장 작업실을 현업에서 써 본 직원은 여러 엑셀 파일을 열어 반복 작업하던 것과 달리, 주문 파일을 업로드하면 접수 파일이 나와 편했다고 했다. 시간 절감량과 실제 처리 건수는 측정값이 없으므로 사용 후기와 가상 주문 6건의 검증 기록을 구분한다.
 
 ## 다음 편집에 쓸 메모
 

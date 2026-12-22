@@ -1,28 +1,20 @@
 # 김현정 · AI/AX 풀스택 개발자
 
-[**포트폴리오 HTML**](output/김현정_포트폴리오.html) · [**이력서 PDF**](output/pdf/resume.pdf) · [GitHub 프로필]($github)
+[**포트폴리오 HTML**](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필]($github)
 
 [![김현정의 포트폴리오 첫 화면](assets/portfolio-preview.png)](output/김현정_포트폴리오.html)
 
-판매자가 여러 쇼핑몰을 오가며 리뷰를 확인하고 주문을 옮겨 적는 일을 줄이고 싶었습니다. **Review Desk**에서는 고객과의 대화를 반영한 답변 초안을 만들고, **송장 작업실**에서는 세 쇼핑몰의 주문을 한 번에 택배 접수 파일로 변환합니다.
+출고 직원은 네이버·쿠팡·에이블리 주문 엑셀을 각각 열어 택배사 양식에 맞춰야 했습니다. 제가 만든 **송장 작업실**을 실제 업무에 사용한 직원은 주문 파일만 올리면 접수 엑셀이 완성돼 편하다고 전했습니다.
 
-> HTML 파일 페이지에서 **Download raw file** 버튼을 누른 뒤 저장한 파일을 브라우저로 열어 보세요. 사진과 이력서까지 한 파일에 담겨 있어 오프라인에서도 볼 수 있습니다.
+> HTML 파일 페이지에서 **Download raw file** 버튼을 누른 뒤 저장한 파일을 브라우저로 열어 보세요. 이미지와 두 PDF가 함께 담겨 있어 오프라인에서도 볼 수 있습니다.
 
-## 프로젝트와 수상
+## 프로젝트
 
-| 프로젝트 | 활동 | 맡은 일과 프로젝트 기술 |
-| --- | --- | --- |
-$rows
+$projects
 
 ## 팀에서 일하는 방식
 
 ${school}에서 컴퓨터공학을 전공하며 세 번의 팀 프로젝트에서 모두 주제를 제안했습니다. 네 명 안팎의 팀에서 의견이 갈리면 각자의 이유를 듣고 함께 우선순위를 정했습니다. 참여에 어려움을 겪는 팀원에게는 어디서 막혔는지 먼저 묻고, 이해한 부분부터 맡을 수 있게 역할을 조정했습니다.
-
-## 오류를 발견하고 검증한 과정
-
-두 개인 프로젝트에서 Codex로 자동 테스트를 실행했습니다. 아래 실행 화면에는 가상 리뷰와 주문을 사용했습니다.
-
-$cases
 
 ---
 
@@ -35,7 +27,7 @@ $cases
 | --- | --- |
 | 프로젝트, 기여 내용, 수상 내역 | [projects.js](projects.js) |
 | 페이지 구성과 디자인 | [layout.html](scripts/layout.html) · [portfolio.css](portfolio.css) |
-| 이력서 | [resume.html](scripts/resume.html) |
+| PDF 지면 구성 | [이력서](scripts/resume.html) · [포트폴리오](scripts/portfolio-print.html) |
 | README 소개와 구성 | [README.md.in](scripts/README.md.in) |
 
 Python 3.10 이상과 Node.js가 설치된 환경에서 저장소 최상위 폴더를 기준으로 실행합니다.
@@ -44,8 +36,8 @@ Python 3.10 이상과 Node.js가 설치된 환경에서 저장소 최상위 폴�
 # 웹 페이지, 단일 HTML 파일, README 갱신
 python scripts/export_html.py
 
-# 이력서 PDF까지 함께 갱신하려면 Python용 Playwright와 Chrome이 필요합니다.
-python scripts/export_html.py --resume
+# 두 PDF까지 함께 갱신하려면 Python용 Playwright와 Chrome이 필요합니다.
+python scripts/export_html.py --resume --portfolio
 ```
 
 </details>

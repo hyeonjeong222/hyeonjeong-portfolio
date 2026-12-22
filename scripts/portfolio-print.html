@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>김현정 · AI/AX 개발 포트폴리오</title>
+  <style>
+    @font-face { font-family: Montserrat; src: url("assets/montserrat-latin.woff2"); font-weight: 100 900; }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #182b3a; font: 10.5pt/1.6 Montserrat, "Malgun Gothic", sans-serif;
+      letter-spacing: -.025em; word-break: keep-all; print-color-adjust: exact;
+    }
+    h1, h2, h4, p, dl, dd, ol, figure { margin: 0; }
+    a { color: #254a9d; text-underline-offset: 2.5pt; }
+    .sheet { height: 297mm; padding: 13mm 18mm 10mm; display: flex; flex-direction: column; }
+    .sheet + .sheet { break-before: page; }
+    header, footer { display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: #46596d; }
+    header { border-bottom: 1.3pt solid #254a9d; padding-bottom: 2mm; }
+    header b, footer b, .meta, .cover h1 span { color: #254a9d; }
+    footer { margin-top: auto; border-top: .65pt solid #abb6c4; padding-top: 2mm; }
+    .cover h1 { font-size: 31pt; margin: 9mm 0 1.5mm; line-height: 1.25; letter-spacing: -.045em; }
+    .cover > p { font-size: 12pt; }
+    .cover-art { width: 100%; height: 116mm; object-fit: cover; object-position: 50% 53%; border-radius: 3mm; margin: 6mm 0; }
+    .cover h2 { font-size: 14pt; margin-bottom: 2mm; }
+    .cover ol { padding: 0; list-style: none; }
+    .cover li { display: grid; grid-template-columns: 35mm 1fr auto; gap: 4mm; align-items: baseline; padding: 2.3mm 0; border-top: .6pt solid #d4dce5; }
+    .cover li a { color: inherit; font-weight: 700; text-decoration: none; }
+    .cover li span { font-size: 9.5pt; }
+    .cover li b { font-size: 9pt; color: #52667b; }
+    .cover .profile { font-size: 9pt; margin-top: 4mm; }
+    .intro { display: grid; grid-template-columns: 1fr 41mm; gap: 6mm; align-items: center; margin: 7mm 0 5mm; }
+    .intro img { width: 41mm; height: 37mm; object-fit: cover; border-radius: 3mm; }
+    .meta { font-size: 9pt; font-weight: 700; }
+    .intro h1 { font-size: 27pt; line-height: 1.25; letter-spacing: -.045em; margin: 1mm 0 2mm; }
+    .intro h2 { font-size: 13pt; line-height: 1.45; }
+    .role { background: #edf1fa; border-left: 2pt solid #536cb0; padding: 3mm 4mm; }
+    .role b, dt { color: #254a9d; font-weight: 750; }
+    .role b { display: block; font-size: 9pt; }
+    .stages { margin: 3mm 0; }
+    .stages > div { display: grid; grid-template-columns: 15mm 1fr; column-gap: 6mm; padding: 3mm 0; border-bottom: .6pt solid #d4dce5; }
+    .stages dt { font-size: 10pt; }
+    .stages strong { font-size: 11pt; }
+    .stages p { margin-top: .6mm; line-height: 1.6; }
+    .execution { display: grid; grid-template-columns: minmax(0, 1fr) 52mm; align-items: center; gap: 5mm; margin: 1mm 0 2mm; }
+    .execution img { width: 100%; height: 46mm; object-fit: contain; background: #f3f6f9; border: .6pt solid #d4dce5; border-radius: 2mm; }
+    figcaption { font-size: 9pt; line-height: 1.5; color: #46596d; }
+    .execution strong { display: block; margin-bottom: 1.5mm; font-size: 10pt; color: #182b3a; }
+    .sample-set { margin: 1mm 0 3mm; }
+    .sample-set h4 { font-size: 10pt; margin-bottom: 2mm; }
+    .samples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+    .samples img { width: 100%; height: 25mm; object-fit: contain; background: #f3f6f9; border-radius: 2mm; }
+    .samples figcaption { font-size: 8pt; text-align: center; }
+    .resources { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1mm 4mm; margin: 3mm 0; color: #46596d; font-size: 8.5pt; }
+  </style>
+</head>
+<body>
+  <section class="sheet cover">
+    <header><b>김현정</b><span>AI/AX 풀스택 개발자</span></header>
+    <h1>김현정<span>.</span><br>개발 포트폴리오</h1>
+    <p>세 쇼핑몰의 주문 파일을 올리면 택배 접수 엑셀 하나가 완성되는 도구를 만들었습니다. 현장에서 사용한 직원은 여러 파일을 열어 같은 작업을 반복할 필요가 없어 편하다고 전했습니다.</p>
+    <img class="cover-art" src="assets/studio-computer.jpg" alt="">
+    <h2>프로젝트</h2>
+    <ol>$contents</ol>
+    <p class="profile"><a href="$github">github.com/hyeonjeong222</a></p>
+    <footer><span>김현정 · 개발 포트폴리오</span><b>01</b></footer>
+  </section>
+  $pages
+</body>
+</html>

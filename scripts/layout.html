@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161d28">
-  <meta name="description" content="AI/AX 풀스택 개발자 김현정의 포트폴리오. 내 옷으로 코디 추천, 사내 문서 검색, 리뷰 응대와 송장 처리 자동화 프로젝트를 소개합니다.">
+  <meta name="description" content="김현정의 개발 포트폴리오. 현장 직원이 사용한 송장 작업실부터 내 옷으로 코디를 추천하는 WearHouse까지, 다섯 프로젝트에서 맡은 일과 사용·개선 기록을 소개합니다.">
   <title>김현정 포트폴리오</title>
   <link rel="stylesheet" href="portfolio.css">
 </head>
@@ -37,19 +37,19 @@
       <path d="m12 5 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor"/>
     </symbol>
   </svg>
-  <a class="skip" href="#about">본문으로 이동</a>
+  <a class="skip" href="#projects">본문으로 이동</a>
   <header>
     <a class="brand" href="#home"><svg aria-hidden="true"><use href="#planet"/></svg>김현정</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="메뉴">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg>
     </button>
-    <nav id="main-menu" aria-label="주 메뉴" lang="en">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#troubleshooting">Troubleshooting</a>
-      <a href="#contact">Contact</a>
+    <nav id="main-menu" aria-label="주 메뉴">
+      <a href="#projects">프로젝트</a>
+      <a href="#troubleshooting">검증 기록</a>
+      <a href="#about">소개</a>
+      <a href="#skills">기술</a>
+      <a href="#experience">경험</a>
+      <a href="#contact">연락처</a>
     </nav>
   </header>
   <main>
@@ -64,10 +64,25 @@
         <span class="type-layer moon" aria-hidden="true">$headline</span>
       </h1>
       <div class="hero-foot">
-        <p>문제를 발견하고, AI로 해결하며<br><strong>팀과 함께 아이디어를 현실로 만드는 개발자</strong>입니다.</p>
-        <a class="scroll" href="#about" aria-label="개발자 소개로 이동">
-          <span lang="en">Scroll down</span><svg aria-hidden="true"><use href="#chevron"/></svg>
+        <p>세 쇼핑몰의 주문 파일을 올리면<br><strong>택배 접수 엑셀 하나가 완성되는 도구</strong>를 만들었습니다.</p>
+        <a class="scroll" href="#projects" aria-label="프로젝트 보기">
+          <span>프로젝트 보기</span><svg aria-hidden="true"><use href="#chevron"/></svg>
         </a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <h2 id="projects-heading" lang="en">Projects<span>.</span></h2>
+        <ul class="project-index" aria-label="프로젝트 바로가기">$project_index</ul>
+$projects
+      </div>
+    </section>
+
+    <section id="troubleshooting" class="troubleshooting" aria-labelledby="cases-heading">
+      <div class="wrap">
+        <h2 id="cases-heading">검증 기록<span>.</span></h2>
+$cases
       </div>
     </section>
 
@@ -79,10 +94,8 @@
         <div class="bio">
           <h2 id="about-heading" lang="en">About<span>.</span></h2>
           <p class="lead">안녕하세요, AI/AX 풀스택 개발자 <strong>김현정</strong>입니다.</p>
-          <p><strong>AI를 활용해 반복 업무를 줄입니다.</strong><br>
-            판매자가 문의에 답할 때마다 이전 대화와 상품 정보를 다시 찾는 과정을 줄이고 싶었습니다. 그래서 Review Desk에 대화 맥락을 반영하는 AI 답변 초안 기능을 만들었습니다.</p>
-          <p><strong>팀원들과 소통하며 프로젝트를 이끕니다.</strong><br>
-            세 번의 팀 프로젝트에서 모두 주제를 제안했습니다. 의견이 갈릴 때는 각자 중요하게 생각하는 점을 먼저 듣고, 함께 정한 목표를 기준으로 우선순위를 조율합니다.</p>
+          <p>판매자의 일을 살펴보면서 두 가지 도구를 만들었습니다. 송장 작업실은 쇼핑몰마다 다른 주문 양식을 맞추는 일을 맡고, Review Desk는 판매자가 이전 대화를 보면서 다음 답변을 작성하도록 돕습니다.</p>
+          <p>세 번의 팀 프로젝트에서 모두 주제를 제안했습니다. WearHouse에서는 옷을 바닥에 놓고 찍어도 배경색이 섞이지 않게 하려고 옷 영역 분리와 대표색 추출을 맡았습니다.</p>
           <div class="profile-links">
             <a class="external profile" href="$github" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="#leadership">협업 경험 보기 <span aria-hidden="true">↓</span></a>
@@ -101,7 +114,7 @@
         </a>
         <a href="#manualmind">
           <h3 lang="en">Search</h3>
-          <p>직원이 쓰는 말과 문서 속 용어가 달라도 근거를 찾도록 벡터 검색과 키워드 검색을 결합합니다.</p>
+          <p>Manualmind에서 문단을 뜻과 키워드로 검색해, 직원이 답변의 근거가 된 규정 원문을 열어볼 수 있게 팀과 함께 구현했습니다.</p>
           <span>TypeScript · Supabase · pgvector</span><svg aria-hidden="true"><use href="#arrow"/></svg>
         </a>
         <a href="#locallotte">
@@ -114,7 +127,7 @@
         <h3>AI 활용</h3>
         <div>
           <h4 lang="en">ChatGPT &amp; Codex</h4>
-          <p>업무에 ChatGPT와 Codex를 함께 씁니다. AI Bridge에서는 자신의 업무 파일로 ChatGPT 사용법을 익히는 방식을 제안했고, 개인 프로젝트에서는 Codex로 테스트를 실행하고 가상 데이터로 결과를 확인했습니다.</p>
+          <p>AI Bridge에서는 자신의 업무 파일로 ChatGPT를 실습하는 방식을 제안했습니다. 개인 프로젝트에서는 Codex로 테스트를 실행하고, 가상 주문과 리뷰를 넣어 출력 파일과 편집 화면을 확인했습니다.</p>
         </div>
         <div>
           <h4 lang="en">OpenAI API</h4>
@@ -144,26 +157,13 @@ $activities
       </div>
     </section>
 
-    <section class="projects" id="projects" aria-labelledby="projects-heading">
-      <div class="wrap">
-        <h2 id="projects-heading" lang="en">Projects<span>.</span></h2>
-$projects
-      </div>
-    </section>
-
-    <section id="troubleshooting" class="troubleshooting" aria-labelledby="cases-heading">
-      <div class="wrap">
-        <h2 id="cases-heading" lang="en">Troubleshooting<span>.</span></h2>
-$cases
-      </div>
-    </section>
-
     <section id="contact" class="contact wrap" aria-labelledby="contact-heading">
       <svg class="planet" aria-hidden="true"><use href="#planet"/></svg>
       <h2 id="contact-heading" lang="en">Contact<span>.</span></h2>
       <p>김현정 · AI/AX 풀스택 개발자</p>
       <div class="contact-links">
         <a href="$github" class="external" target="_blank" rel="noopener noreferrer">GitHub · @hyeonjeong222 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="output/pdf/portfolio.pdf" download="김현정_포트폴리오.pdf">포트폴리오 PDF <svg aria-hidden="true"><use href="#download"/></svg></a>
         <a href="$resume" download="김현정_이력서.pdf" class="resume-link">이력서 다운로드 <span>PDF</span><svg aria-hidden="true"><use href="#download"/></svg></a>
       </div>
     </section>

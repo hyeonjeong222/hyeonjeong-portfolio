@@ -1,4 +1,4 @@
-"""Render the static portfolio, portable HTML and GitHub README from projects.js."""
+"""Render the web portfolio, portable HTML, README and printable PDFs."""
 import base64
 import json
 import subprocess
@@ -8,56 +8,102 @@ from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "assets"
+OUTPUT = ROOT / "output"
+RESUME = OUTPUT / "pdf/resume.pdf"
+PORTFOLIO = OUTPUT / "pdf/portfolio.pdf"
+GITHUB = "https://github.com/hyeonjeong222"
+SCHOOL = "계명대학교"
+MEDIA_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml",
+               ".woff2": "font/woff2", ".pdf": "application/pdf"}
+
 data = (ROOT / "projects.js").read_text(encoding="utf-8")
-projects = json.loads(subprocess.check_output(["node", "-e", data + ";console.log(JSON.stringify(portfolioProjects))"], encoding="utf-8"))
-github = "https://github.com/hyeonjeong222"
-school = "계명대학교"
-resume_path = ROOT / "output/pdf/resume.pdf"
-parts = []
-activities = []
-cases = []
-readme_rows = []
-readme_cases = []
-for p in projects:
-    team = "팀 프로젝트" if p["team"] else "개인 프로젝트"
-    tags = "".join(f'<li>{esc(item)}</li>' for item in p["stack"])
-    steps = "".join(f'<li><strong>{esc(a)}</strong><p>{esc(b)}</p></li>' for a, b in p["steps"])
-    samples = "".join(
-        f'<figure><img src="assets/sample-{file}.jpg" alt="" loading="lazy">'
-        f'<figcaption>{esc(name)} → {esc(color)}</figcaption></figure>'
-        for file, name, color in p.get("samples", [])
+projects = json.loads(subprocess.check_output(
+    ["node", "-e", data + ";console.log(JSON.stringify(portfolioProjects))"], encoding="utf-8"))
+
+
+def template(name):
+    return Template((ROOT / "scripts" / name).read_text(encoding="utf-8"))
+
+
+def data_uri(path):
+    return f"data:{MEDIA_TYPES[path.suffix]};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def embed_assets(html):
+    for path in ASSETS.iterdir():
+        reference = f'"assets/{path.name}"'
+        if path.suffix in MEDIA_TYPES and reference in html:
+            html = html.replace(reference, f'"{data_uri(path)}"')
+    return html
+
+
+def activity(p):
+    label = p["activity"] + (" · 팀 프로젝트" if p["team"] else " · 개인 프로젝트")
+    return label + (" · " + p["award"] if "award" in p else "")
+
+
+def stage_list(p):
+    rows = "".join(
+        f'<div><dt>{esc(stage)}</dt><dd><strong>{esc(title)}</strong><p>{esc(body)}</p></dd></div>'
+        for stage, title, body in p["stages"]
     )
-    if samples:
-        samples = f'\n              <div class="samples">{samples}</div>'
+    return f'<dl class="stages">{rows}</dl>'
+
+
+def samples(p):
+    if "samples" not in p:
+        return ""
+    items = "".join(
+        f'<figure><img src="assets/sample-{file}.jpg" alt="" width="180" height="180">'
+        f'<figcaption>{esc(name)} → {esc(color)}</figcaption></figure>'
+        for file, name, color in p["samples"]
+    )
+    return f'<div class="sample-set"><h4>원본 사진별 색상 추출 결과</h4><div class="samples">{items}</div></div>'
+
+
+def public_link(url, label, classes="external"):
+    return (f'<a class="{classes}" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(label)} <svg aria-hidden="true"><use href="#arrow"/></svg></a>')
+
+
+def repo_link(p):
     if p.get("privateRepo"):
-        repo_action = '<span class="repo">GitHub 저장소 (비공개)</span>'
-    else:
-        repo_action = (
-            f'<a class="repo external" href="{esc(p["repo"])}" target="_blank" rel="noopener noreferrer">'
-            'GitHub 저장소 <svg aria-hidden="true"><use href="#arrow"/></svg></a>'
-        )
-    award = ""
-    if p.get("award"):
-        award = f'<span class="award"><svg aria-hidden="true"><use href="#medal"/></svg>{esc(p["award"])}</span>'
-    if p["team"]:
-        activities.append(f'''            <a href="#{p['id']}">
-              <span><strong>{esc(p['name'])}</strong><span>{esc(p['activity'])}</span></span>
-              {award}<svg aria-hidden="true"><use href="#arrow"/></svg>
-            </a>''')
-    focus = f"<h4>{esc(p['focusTitle'])}</h4>\n              <p>{esc(p['focus'])}</p>{samples}"
-    case_link = ""
-    if p.get("screenshot"):
-        case_link = f'<a class="case-link" href="#case-{p["id"]}">실행 화면과 문제 해결 과정 <span aria-hidden="true">↓</span></a>'
-        focus = f"<h4>사용과 개선</h4>\n              <p>{esc(p['result'])}</p>"
-        cases.append(f'''        <article class="case" id="case-{p['id']}">
+        return '<span class="repo">GitHub 저장소 (비공개)</span>'
+    return public_link(p["repo"], "GitHub 저장소", "repo external")
+
+
+def project_card(p):
+    tags = "".join(f'<li>{esc(item)}</li>' for item in p["stack"])
+    action = ""
+    if "checks" in p:
+        action = f'<a class="case-link" href="#case-{p["id"]}">실행 화면과 검증 기록 <span aria-hidden="true">↓</span></a>'
+    elif "source" in p:
+        action = public_link(p["source"], p["sourceLabel"])
+    return f'''        <article class="project" id="{p['id']}">
+          <h3 class="stamp">{esc(p['name'])}</h3>
+          <div class="overview">
+            <img src="assets/{p['id']}.jpg" alt="" width="360" height="360" loading="lazy">
+            <div>
+              <p class="meta">{esc(activity(p))}</p>
+              <h4>{esc(p['title'])}</h4>
+              <p class="contrib"><strong>내가 맡은 일</strong>{esc(p['role'])}</p>
+              <ul class="tags" aria-label="프로젝트에 사용한 기술">{tags}</ul>
+            </div>
+          </div>
+          {stage_list(p)}{samples(p)}
+          <div class="more">{action}{repo_link(p)}</div>
+        </article>'''
+
+
+def case_card(p):
+    rows = "".join(f'<dt>{esc(label)}</dt><dd>{esc(value)}</dd>' for label, value in p["checks"])
+    return f'''        <article class="case" id="case-{p['id']}">
           <div>
             <a class="case-name" href="#{p['id']}">{esc(p['name'])} <span aria-hidden="true">↑</span></a>
-            <h3>{esc(p['focusTitle'])}</h3>
-            <dl>
-              <dt>문제</dt><dd>{esc(p['issue'])}</dd>
-              <dt>해결</dt><dd>{esc(p['fix'])}</dd>
-              <dt>검증</dt><dd><strong>{esc(p['check'])}</strong>{esc(p['evidence'])}</dd>
-            </dl>
+            <h3>{esc(p['caseTitle'])}</h3>
+            <dl>{rows}</dl>
+            {public_link(p['source'], p['sourceLabel'])}
           </div>
           <figure>
             <button class="zoom" aria-label="{esc(p['name'])} 화면 확대" aria-haspopup="dialog">
@@ -66,118 +112,119 @@ for p in projects:
             </button>
             <figcaption>{esc(p['caption'])}</figcaption>
           </figure>
-        </article>''')
-    parts.append(f'''        <article class="project" id="{p['id']}">
-          <h3 class="stamp">{esc(p['name'])}</h3>
-          <div class="overview">
-            <img src="assets/{p['id']}.jpg" alt="" loading="lazy">
-            <div>
-              <p class="meta">{esc(p['activity'])} · {team}{award}</p>
-              <h4>{esc(p['title'])}</h4>
-              <p>{esc(p['description'])}</p>
-              <ul class="tags" aria-label="프로젝트 기술">{tags}</ul>
-              <p class="contrib"><strong>내가 맡은 일</strong>{esc(p['role'])}</p>{case_link}
-            </div>
-          </div>
-          <div class="more">
-            {repo_action}
-            <details>
-              <summary><span>상세 보기</span><span>상세 접기</span></summary>
-              <h4>{esc(p['question'])}</h4>
-              <p>{esc(p['answer'])}</p>
-              <h4>서비스 흐름</h4>
-              <ol class="flow">{steps}</ol>
-              {focus}
-            </details>
-          </div>
-        </article>''')
-    activity = p["activity"] if p["team"] else "개인 프로젝트"
-    if p.get("award"):
-        activity += f"<br>**{p['award']}**"
-    if p.get("privateRepo"):
-        name = f"**{p['name']}**<br>비공개"
-        contribution = p["cardRole"]
-    else:
-        name = f"**[{p['name']}]({p['repo']})**"
-        contribution = f'{p["cardRole"]}<br><sub>{" · ".join(p["stack"])}</sub>'
-    readme_rows.append(f"| {name} | {activity} | {contribution} |")
-    if p.get("screenshot"):
-        readme_cases.append(f"""### {p['name']} · {p['focusTitle']}
-
-{p['issue']} {p['fix']}
-
-**{p['check']}** — {p['evidence']}
-
-<details>
-<summary>{p['caption']} 보기</summary>
-
-![{p['caption']}](assets/{p['screenshot']})
-
-</details>""")
-
-headline = '''<span class="headline">
-          <span class="name">KIM <span>HYEON</span><span>JEONG</span></span>
-          <span class="job"><span class="specialty">AI/AX</span> DEVELOPER</span>
-        </span>'''
-def data_uri(path, mime):
-    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+        </article>'''
 
 
-def export_resume():
-    """Regenerate the public PDF with python scripts/export_html.py --resume."""
-    from playwright.sync_api import sync_playwright
+def team_activity(p):
+    award = (f'<span class="award"><svg aria-hidden="true"><use href="#medal"/></svg>{esc(p["award"])}</span>'
+             if "award" in p else "")
+    return f'''            <a href="#{p['id']}">
+              <span><strong>{esc(p['name'])}</strong><span>{esc(p['activity'])}</span></span>
+              {award}<svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>'''
 
-    template = Template((ROOT / "scripts/resume.html").read_text(encoding="utf-8"))
+
+def resume_html():
     rows = []
     for p in projects:
         label = p["activity"] if p["team"] else "개인 프로젝트"
-        if p.get("award"):
+        if "award" in p:
             label += " · " + ("" if "교내" in label else "교내 ") + p["award"]
         title = esc(p["name"])
         if not p.get("privateRepo"):
             title = f'<a href="{esc(p["repo"])}">{title}</a>'
         rows.append(f'<article><div><h3>{title}</h3><small>{esc(label)}</small></div>'
                     f'<div><p>{esc(p["resume"])}</p><small>{esc(" · ".join(p["stack"]))}</small></div></article>')
-    html = template.substitute(
-        github=github, school=school, projects="".join(rows),
-        photo=data_uri(ROOT / "assets/profile.jpg", "image/jpeg"),
-        font=data_uri(ROOT / "assets/montserrat-latin.woff2", "font/woff2"),
-    )
-    resume_path.parent.mkdir(exist_ok=True, parents=True)
+    return template("resume.html").substitute(
+        github=GITHUB, school=SCHOOL, projects="".join(rows),
+        photo=data_uri(ASSETS / "profile.jpg"), font=data_uri(ASSETS / "montserrat-latin.woff2"))
+
+
+def portfolio_html():
+    pages = []
+    contents = []
+    for number, p in enumerate(projects, start=2):
+        contents.append(f'<li><a href="#{p["id"]}">{esc(p["name"])}</a><span>{esc(p["title"])}</span><b>{number:02}</b></li>')
+        evidence = samples(p)
+        if "screenshot" in p:
+            evidence = (f'<figure class="execution"><img src="assets/{p["screenshot"]}" alt="">'
+                        f'<figcaption><strong>실행 화면과 검증</strong>'
+                        f'{esc(p["checks"][-1][1])}</figcaption></figure>')
+        links = []
+        if "source" in p:
+            links.append(f'<a href="{esc(p["source"])}">{esc(p["sourceLabel"])}</a>')
+        links.append('GitHub 저장소 (비공개)' if p.get("privateRepo") else f'<a href="{esc(p["repo"])}">GitHub 저장소</a>')
+        pages.append(f'''<section class="sheet" id="{p['id']}">
+          <header><b>김현정</b><span>AI/AX 개발 포트폴리오</span></header>
+          <div class="intro"><div><p class="meta">{esc(activity(p))}</p><h1>{esc(p['name'])}</h1>
+          <h2>{esc(p['title'])}</h2></div><img src="assets/{p['id']}.jpg" alt=""></div>
+          <aside class="role"><b>내가 맡은 일</b><p>{esc(p['role'])}</p></aside>
+          {stage_list(p)}{evidence}
+          <div class="resources"><p>{esc(" · ".join(p['stack']))}</p><p>{" · ".join(links)}</p></div>
+          <footer><span>김현정 · 프로젝트</span><b>{number:02}</b></footer></section>''')
+    return embed_assets(template("portfolio-print.html").substitute(
+        github=GITHUB, contents="".join(contents), pages="".join(pages)))
+
+
+def write_pdfs(*, resume, portfolio):
+    from playwright.sync_api import sync_playwright
+
+    RESUME.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
-        tab = browser.new_page(offline=True)
-        tab.set_content(html)
-        tab.evaluate("document.fonts.ready")
-        tab.pdf(path=resume_path, format="A4", print_background=True)
+        page = browser.new_page(offline=True)
+        for enabled, render, path in [(resume, resume_html, RESUME), (portfolio, portfolio_html, PORTFOLIO)]:
+            if enabled:
+                page.set_content(render())
+                page.evaluate("document.fonts.ready")
+                page.evaluate("Promise.all(Array.from(document.images, image => image.decode()))")
+                page.pdf(path=path, format="A4", print_background=True, prefer_css_page_size=True)
         browser.close()
 
 
-if "--resume" in sys.argv or not resume_path.is_file():
-    export_resume()
-layout = Template((ROOT / "scripts/layout.html").read_text(encoding="utf-8"))
-# Local file links can open the PDF viewer instead of honoring the download attribute.
-page = layout.substitute(headline=headline, projects="\n".join(parts), github=github, school=school,
-                         resume=data_uri(resume_path, "application/pdf"),
-                         activities="\n".join(activities), cases="\n".join(cases))
-(ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
-readme = Template((ROOT / "scripts/README.md.in").read_text(encoding="utf-8"))
-(ROOT / "README.md").write_text(
-    readme.substitute(github=github, school=school, rows="\n".join(readme_rows),
-                      cases="\n\n".join(readme_cases)),
-    encoding="utf-8", newline="\n",
-)
+def readme_project(p):
+    lines = [f'### {p["name"]} · {p["title"]}', '', activity(p), '', f'**내가 맡은 일**　{p["role"]}', '']
+    for stage, title, body in p["stages"]:
+        lines.append(f'- **{stage} · {title}**　{body}')
+    if "screenshot" in p:
+        lines.extend(['', '<details>', f'<summary>{p["caption"]} 보기</summary>', '',
+                      f'![{p["caption"]}](assets/{p["screenshot"]})', '', '</details>'])
+    links = ['GitHub 저장소 (비공개)' if p.get("privateRepo") else f'[GitHub 저장소]({p["repo"]})']
+    if "source" in p:
+        links.append(f'[{p["sourceLabel"]}]({p["source"]})')
+    lines.extend(['', ' · '.join(links)])
+    return '\n'.join(lines)
 
-# Keep the portable copy independent of the assets folder and network access.
-styles = (ROOT / "portfolio.css").read_text(encoding="utf-8")
-page = page.replace('<link rel="stylesheet" href="portfolio.css">', f"<style>{styles}</style>")
-media_types = {".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2"}
-for path in (ROOT / "assets").iterdir():
-    mime = media_types.get(path.suffix)
-    if mime and f'"assets/{path.name}"' in page:
-        page = page.replace(f'"assets/{path.name}"', f'"{data_uri(path, mime)}"')
-license_text = (ROOT / "assets/montserrat-OFL.txt").read_text(encoding="utf-8")
-page = page.replace("</head>", f"<!--\n{license_text}\n-->\n</head>")
-(ROOT / "output").mkdir(exist_ok=True)
-(ROOT / "output/김현정_포트폴리오.html").write_text(page, encoding="utf-8", newline="\n")
 
+def main():
+    rebuild_resume = "--resume" in sys.argv or not RESUME.is_file()
+    rebuild_portfolio = "--portfolio" in sys.argv or not PORTFOLIO.is_file()
+    if rebuild_resume or rebuild_portfolio:
+        write_pdfs(resume=rebuild_resume, portfolio=rebuild_portfolio)
+
+    headline = '''<span class="headline">
+          <span class="name">KIM <span>HYEON</span><span>JEONG</span></span>
+          <span class="job"><span class="specialty">AI/AX</span> DEVELOPER</span>
+        </span>'''
+    page = template("layout.html").substitute(
+        headline=headline, github=GITHUB, school=SCHOOL, resume=data_uri(RESUME),
+        projects="\n".join(project_card(p) for p in projects),
+        project_index="".join(f'<li><a href="#{p["id"]}">{esc(p["name"])}</a></li>' for p in projects),
+        activities="\n".join(team_activity(p) for p in projects if p["team"]),
+        cases="\n".join(case_card(p) for p in projects if "checks" in p))
+    (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    readme = template("README.md.in").substitute(
+        github=GITHUB, school=SCHOOL, projects="\n\n".join(readme_project(p) for p in projects))
+    (ROOT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
+
+    styles = (ROOT / "portfolio.css").read_text(encoding="utf-8")
+    page = page.replace('<link rel="stylesheet" href="portfolio.css">', f"<style>{styles}</style>")
+    page = embed_assets(page).replace('href="output/pdf/portfolio.pdf"', f'href="{data_uri(PORTFOLIO)}"')
+    license_text = (ASSETS / "montserrat-OFL.txt").read_text(encoding="utf-8")
+    page = page.replace("</head>", f"<!--\n{license_text}\n-->\n</head>")
+    OUTPUT.mkdir(exist_ok=True)
+    (OUTPUT / "김현정_포트폴리오.html").write_text(page, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-# 김현정 · AI/AX 풀스택 개발자
+# 김현정 · 백엔드 개발자
 
 [**웹 포트폴리오**](https://kimhyeonjeong.vercel.app/) · [오프라인 HTML](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필](https://github.com/hyeonjeong222)
 

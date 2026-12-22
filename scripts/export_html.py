@@ -15,6 +15,7 @@ PORTFOLIO = OUTPUT / "pdf/portfolio.pdf"
 GITHUB = "https://github.com/hyeonjeong222"
 SITE = "https://kimhyeonjeong.vercel.app/"
 SCHOOL = "계명대학교"
+ROLE = "백엔드 개발자"
 MEDIA_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml",
                ".woff2": "font/woff2", ".pdf": "application/pdf"}
 
@@ -137,7 +138,7 @@ def resume_html():
         rows.append(f'<article><div><h3>{title}</h3><small>{esc(label)}</small></div>'
                     f'<div><p>{esc(p["resume"])}</p><small>{esc(" · ".join(p["stack"]))}</small></div></article>')
     return template("resume.html").substitute(
-        github=GITHUB, site=SITE, school=SCHOOL, projects="".join(rows),
+        github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, projects="".join(rows),
         photo=data_uri(ASSETS / "profile.jpg"), font=data_uri(ASSETS / "montserrat-latin.woff2"))
 
 
@@ -156,7 +157,7 @@ def portfolio_html():
             links.append(f'<a href="{esc(p["source"])}">{esc(p["sourceLabel"])}</a>')
         links.append('GitHub 저장소 (비공개)' if p.get("privateRepo") else f'<a href="{esc(p["repo"])}">GitHub 저장소</a>')
         pages.append(f'''<section class="sheet" id="{p['id']}">
-          <header><b>김현정</b><span>AI/AX 개발 포트폴리오</span></header>
+          <header><b>김현정</b><span>{ROLE} 포트폴리오</span></header>
           <div class="intro"><div><p class="meta">{esc(activity(p))}</p><h1>{esc(p['name'])}</h1>
           <h2>{esc(p['title'])}</h2></div><img src="assets/{p['id']}.jpg" alt=""></div>
           <aside class="role"><b>내가 맡은 일</b><p>{esc(p['role'])}</p></aside>
@@ -164,7 +165,7 @@ def portfolio_html():
           <div class="resources"><p>{esc(" · ".join(p['stack']))}</p><p>{" · ".join(links)}</p></div>
           <footer><span>김현정 · 프로젝트</span><b>{number:02}</b></footer></section>''')
     return embed_assets(template("portfolio-print.html").substitute(
-        github=GITHUB, site=SITE, contents="".join(contents), pages="".join(pages)))
+        github=GITHUB, site=SITE, role=ROLE, contents="".join(contents), pages="".join(pages)))
 
 
 def write_pdfs(*, resume, portfolio):
@@ -205,17 +206,17 @@ def main():
 
     headline = '''<span class="headline">
           <span class="name">KIM <span>HYEON</span><span>JEONG</span></span>
-          <span class="job"><span class="specialty">AI/AX</span> DEVELOPER</span>
+          <span class="job"><span class="specialty">BACKEND</span> DEVELOPER</span>
         </span>'''
     page = template("layout.html").substitute(
-        headline=headline, github=GITHUB, site=SITE, school=SCHOOL, resume=data_uri(RESUME),
+        headline=headline, github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, resume=data_uri(RESUME),
         projects="\n".join(project_card(p) for p in projects),
         project_index="".join(f'<li><a href="#{p["id"]}">{esc(p["name"])}</a></li>' for p in projects),
         activities="\n".join(team_activity(p) for p in projects if p["team"]),
         cases="\n".join(case_card(p) for p in projects if "checks" in p))
     (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     readme = template("README.md.in").substitute(
-        github=GITHUB, site=SITE, school=SCHOOL, projects="\n\n".join(readme_project(p) for p in projects))
+        github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, projects="\n\n".join(readme_project(p) for p in projects))
     (ROOT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
 
     styles = (ROOT / "portfolio.css").read_text(encoding="utf-8")

@@ -1,8 +1,8 @@
 # 김현정 · AI/AX 풀스택 개발자
 
-[**포트폴리오 HTML**](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필](https://github.com/hyeonjeong222)
+[**웹 포트폴리오**](https://kimhyeonjeong.vercel.app/) · [오프라인 HTML](output/김현정_포트폴리오.html) · [포트폴리오 PDF](output/pdf/portfolio.pdf) · [이력서 PDF](output/pdf/resume.pdf) · [GitHub 프로필](https://github.com/hyeonjeong222)
 
-[![김현정의 포트폴리오 첫 화면](assets/portfolio-preview.png)](output/김현정_포트폴리오.html)
+[![김현정의 포트폴리오 첫 화면](assets/portfolio-preview.png)](https://kimhyeonjeong.vercel.app/)
 
 출고 직원은 네이버·쿠팡·에이블리 주문 엑셀을 각각 열어 택배사 양식에 맞춰야 했습니다. 제가 만든 **송장 작업실**을 실제 업무에 사용한 직원은 주문 파일만 올리면 접수 엑셀이 완성돼 편하다고 전했습니다.
 

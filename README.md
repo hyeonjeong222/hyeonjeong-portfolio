@@ -12,7 +12,7 @@
 
 | 프로젝트 | 활동 | 맡은 일과 프로젝트 기술 |
 | --- | --- | --- |
-| **WearHouse**<br>비공개 | 캡스톤 디자인 | 디지털 옷장 주제 제안 · 사진에서 의상 영역과 대표색 추출 |
+| **WearHouse**<br>비공개 | 캡스톤 디자인 | 내 옷으로 코디를 추천하는 서비스 제안 · 사진에서 옷 영역 분리 및 대표색 추출 |
 | **[Manualmind](https://github.com/hyeonjeong222/ai-project)** | 휴먼AI 부트캠프<br>**은상** | 사내 매뉴얼 검색 서비스 제안 · 프런트엔드 디자인을 제외한 구현 전반 참여<br><sub>Next.js · TypeScript · Supabase · pgvector</sub> |
 | **[AI Bridge](https://github.com/jhoh-0v/AI-Bridge)** | 교내 해커톤<br>**동상** | 자신의 업무 파일로 ChatGPT 사용법을 익히는 학습 도우미 제안<br><sub>Electron · JavaScript · BM25</sub> |
 | **[Review Desk](https://github.com/hyeonjeong222/teawest-review-desk)** | 개인 프로젝트 | 판매 채널 연동 · 리뷰와 문의 통합 · GPT 답변 초안 작성 및 등록<br><sub>Node.js · JavaScript · OpenAI API · Playwright</sub> |

@@ -8,7 +8,7 @@
 
 | 순서 | 활동 | 프로젝트 | 반영한 기여 |
 | --- | --- | --- | --- |
-| 1 | 캡스톤 디자인 · 팀 | [WearHouse](https://github.com/jhoh-0v/wearhouse) | 주제 제안, 의상 영역 추출, 의상 대표색 추출 |
+| 1 | 캡스톤 디자인 · 팀 | [WearHouse](https://github.com/jhoh-0v/wearhouse) · 내 옷으로 코디 추천 | 주제 제안, 사진에서 옷 영역 분리 및 대표색 추출 |
 | 2 | 휴먼AI 부트캠프 · 팀 · 교내 은상 | [Manualmind](https://github.com/hyeonjeong222/ai-project) | 주제 제안, 프런트엔드 디자인을 제외한 서비스 구현 전반에 참여 |
 | 3 | 교내 해커톤 · 팀 · 동상 | [AI Bridge](https://github.com/jhoh-0v/AI-Bridge) | 주제 제안 |
 | 4 | 개인 | [Review Desk](https://github.com/hyeonjeong222/teawest-review-desk) | 판매 채널 연동, 리뷰·문의 관리, GPT 초안 작성·확인·등록 |

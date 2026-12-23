@@ -8,6 +8,7 @@
   <title>김현정 · $role 포트폴리오</title>
   <link rel="canonical" href="$site">
   <link rel="stylesheet" href="portfolio.css">
+  <style id="skills-and-jumps">$skills_css</style>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -112,24 +113,11 @@ $activities
     </section>
 
     <section class="skills wrap" id="skills" aria-labelledby="skills-heading">
-      <h2 lang="en" id="skills-heading">Skills<span>.</span></h2>
-      <div class="skill-grid">
-        <a href="#wearhouse">
-          <h3 lang="en">Vision</h3>
-          <p>사진에서 옷 영역을 분리하고, 그 안의 픽셀별 색상값을 모아 코디 비교에 쓸 대표색을 구합니다.</p>
-          <span>Python · OpenCV</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="#manualmind">
-          <h3 lang="en">Search</h3>
-          <p>Manualmind에서 사원이 자연어로 매뉴얼을 찾도록 AI API를 연결했습니다. 질문과 관련된 문단을 뜻과 키워드로 찾아 답변에 원문을 함께 표시했습니다.</p>
-          <span>TypeScript · Supabase · pgvector</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="#locallotte">
-          <h3 lang="en">Automation</h3>
-          <p>세 쇼핑몰의 주문을 하나의 택배 접수 양식으로 변환하고, 발급된 송장번호를 주문별로 연결합니다.</p>
-          <span>JavaScript · XLSX · Python</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+      <div class="section-heading">
+        <h2 lang="en" id="skills-heading">Skills<span>.</span></h2>
+        <p>학습한 기술과 프로젝트에서 활용한 기술</p>
       </div>
+$skills
       <div class="ai-tools">
         <h3>AI 활용</h3>
         <div>
@@ -145,7 +133,10 @@ $activities
 
     <section class="projects" id="projects" aria-labelledby="projects-heading">
       <div class="wrap">
-        <h2 id="projects-heading" lang="en">Projects<span>.</span></h2>
+        <div class="section-heading">
+          <h2 id="projects-heading" lang="en">Projects<span>.</span></h2>
+          <p>실무에서 사용한 도구와 팀 개발 경험</p>
+        </div>
         <ul class="project-index" aria-label="프로젝트 바로가기">$project_index</ul>
 $projects
       </div>

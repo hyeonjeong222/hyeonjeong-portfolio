@@ -108,14 +108,15 @@
 | 수정할 내용 | 원본 파일 |
 | --- | --- |
 | 프로젝트, 기여 내용, 수상 내역 | [projects.js](projects.js) |
-| 페이지 구성과 디자인 | [layout.html](scripts/layout.html) · [portfolio.css](portfolio.css) |
+| 공개 웹페이지와 공통 기술 카드 | [index.html](index.html) |
+| 오프라인 페이지 구성과 디자인 | [layout.html](scripts/layout.html) · [portfolio.css](portfolio.css) |
 | PDF 지면 구성 | [이력서](scripts/resume.html) · [포트폴리오](scripts/portfolio-print.html) |
 | README 소개와 구성 | [README.md.in](scripts/README.md.in) |
 
 Python 3.10 이상과 Node.js가 설치된 환경에서 저장소 최상위 폴더를 기준으로 실행합니다.
 
 ```sh
-# 웹 페이지, 단일 HTML 파일, README 갱신
+# 오프라인 HTML과 README 갱신
 python scripts/export_html.py
 
 # 두 PDF까지 함께 갱신하려면 Python용 Playwright와 Chrome이 필요합니다.

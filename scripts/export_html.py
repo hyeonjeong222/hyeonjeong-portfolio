@@ -1,4 +1,4 @@
-"""Render the web portfolio, portable HTML, README and printable PDFs."""
+"""Render the offline portfolio, README and printable PDFs."""
 import base64
 import json
 import subprocess
@@ -88,7 +88,7 @@ def project_card(p):
     if "source" in p and "screenshot" not in p:
         actions.append(public_link(p["source"], p["sourceLabel"]))
     actions.append(repo_link(p))
-    return f'''        <article class="project" id="{p['id']}">
+    return f'''        <article class="project" tabindex="-1" id="{p['id']}">
           <h3 class="stamp"{heading_id}>{esc(p['name'])}</h3>
           <div class="overview">
             <img src="assets/{p['id']}.jpg" alt="" width="360" height="360" loading="lazy">
@@ -230,14 +230,22 @@ def main():
           <span class="name">KIM <span>HYEON</span><span>JEONG</span></span>
           <span class="job"><span class="specialty">BACKEND</span> DEVELOPER</span>
         </span>'''
+    # The deployed page is a separately maintained, self-contained HTML file.
+    # Reuse its skill cards and navigation styling in the offline edition.
+    web = (ROOT / "index.html").read_text(encoding="utf-8")
+    def web_block(start, end):
+        pos = web.index(start) + len(start)
+        return web[pos:web.index(end, pos)].strip()
+
     page = template("layout.html").substitute(
+        skills=web_block("<!-- skills:start -->", "<!-- skills:end -->"),
+        skills_css=web_block('<style id="skills-and-jumps">', "</style>"),
         headline=headline, github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, cases_label=CASES_LABEL,
         resume=data_uri(RESUME),
         projects="\n".join(project_card(p) for p in projects),
         project_index="".join(f'<li><a href="#{p["id"]}">{esc(p["name"])}</a></li>' for p in projects),
         activities="\n".join(team_activity(p) for p in projects if p["team"]),
         cases="\n".join(case_card(p) for p in projects if "maintenance" in p))
-    (ROOT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     readme = template("README.md.in").substitute(
         github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, cases_label=CASES_LABEL,
         projects="\n\n".join(readme_project(p) for p in projects))

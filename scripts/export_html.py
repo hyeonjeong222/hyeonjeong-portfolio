@@ -231,13 +231,14 @@ def main():
           <span class="job"><span class="specialty">BACKEND</span> DEVELOPER</span>
         </span>'''
     # The deployed page is a separately maintained, self-contained HTML file.
-    # Reuse its skill cards and navigation styling in the offline edition.
+    # Reuse its introduction, skill cards and navigation styling in the offline edition.
     web = (ROOT / "index.html").read_text(encoding="utf-8")
     def web_block(start, end):
         pos = web.index(start) + len(start)
         return web[pos:web.index(end, pos)].strip()
 
     page = template("layout.html").substitute(
+        about=web_block("<!-- about:start -->", "<!-- about:end -->"),
         skills=web_block("<!-- skills:start -->", "<!-- skills:end -->"),
         skills_css=web_block('<style id="skills-and-jumps">', "</style>"),
         headline=headline, github=GITHUB, site=SITE, school=SCHOOL, role=ROLE, cases_label=CASES_LABEL,

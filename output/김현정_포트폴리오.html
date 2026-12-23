@@ -613,7 +613,6 @@ footer { border-top: 1px solid #ffffff30; justify-content: space-between; paddin
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   min-height: 48px;
   padding: 10px 21px;
   background: #14212b;
@@ -625,13 +624,11 @@ footer { border-top: 1px solid #ffffff30; justify-content: space-between; paddin
   line-height: 1.4;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.project-index a::after { content: "↓"; color: var(--mint); font-size: 18px; line-height: 1; }
 .project-index a:is(:hover, :focus-visible) { background: var(--mint); color: var(--navy, #161d28); border-color: var(--mint); }
-.project-index a:is(:hover, :focus-visible)::after { color: inherit; }
 @media (max-width: 1000px) {
   .skill-grid { gap: 14px; }
   .project-index { gap: 8px; }
-  .project-index a { padding-inline: 11px; gap: 6px; font-size: clamp(13px, 1.6vw, 14px); }
+  .project-index a { padding-inline: 14px; font-size: clamp(13px, 1.6vw, 14px); }
 }
 @media (max-width: 780px) {
   .section-heading { flex-direction: column; gap: 12px; }
